@@ -35,7 +35,7 @@ body:
     id: "capabilities"
     attributes:
       label: "Capacités réellement disponibles"
-      description: "Vidéo, nombre d'écrans, audio, commandes, sauvegardes et états instantanés ; limites."
+      description: "Vidéo, nombre d'écrans, audio, commandes, sauvegardes et états instantanés ; limites. Si disponible : identifiant système et contenu, capacité mémoire en lecture seule et mapping pour les succès. L'absence de cette capacité n'empêche pas l'intégration du cœur."
     validations:
       required: true
   - type: "textarea"

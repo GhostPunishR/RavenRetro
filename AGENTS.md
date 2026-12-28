@@ -9,6 +9,7 @@ Ces règles s'appliquent à l'ensemble du dépôt et à tous les agents et contr
 - Intégrer les cœurs via leurs artefacts et leurs contrats publics versionnés. Ne pas modifier les dépôts des cœurs depuis une tâche RavenRetro sans demande explicite.
 - L'application ne contient aucune ROM commerciale, BIOS, firmware propriétaire, clé, catalogue ou bibliothèque de jeux intégrée, aucun service de téléchargement de jeux et aucune acquisition automatique de contenu. Seuls les fichiers sélectionnés par l'utilisateur sont ouverts. Les tests utilisent exclusivement des données originales synthétiques ou des ressources dont les droits sont vérifiés.
 - Aucun SQL, SQLite, Room ni serveur de base de données. Utiliser DataStore pour les réglages et des fichiers pour les sauvegardes, états instantanés et autres données locales justifiées.
+- Les succès constituent un module universel optionnel dans achievements/. RetroAchievements est le premier fournisseur, sans dépendance à RetroArch ni à RavenHybride. Aucun compte n'est nécessaire pour émuler ; seuls les services activés avec l'accord de l'utilisateur peuvent communiquer avec leur fournisseur.
 - Le code original de RavenRetro est distribué sous GNU Affero General Public License version 3 uniquement (SPDX : AGPL-3.0-only). Le texte intégral se trouve dans [LICENSE](LICENSE). Indiquer cet identifiant dans les métadonnées des modules lorsque pertinent.
 - Vérifier la provenance, les licences et les attributions avant chaque ajout de code tiers, ressource ou cœur. Respecter les licences existantes et ne pas changer la licence du projet sans décision explicite. Avant toute distribution, vérifier la compatibilité des licences de l'application et des cœurs liés.
 - Ne pas copier, traduire ou porter le code d'un autre émulateur sans droits et autorisation explicites. Une réutilisation de code original du propriétaire doit être ciblée, documentée, compatible et testée. Ne pas réimporter une architecture entière.
@@ -25,6 +26,7 @@ Ces règles s'appliquent à l'ensemble du dépôt et à tous les agents et contr
 - Vérifier la version, les capacités et les conventions de propriété mémoire de chaque ABI avant l'intégration. Utiliser des types de taille explicite et des handles opaques ; préciser durée de vie, tailles, alignement, codes de retour et responsable de libération des buffers. Ne laisser aucune exception C++ ou panique Rust traverser JNI/FFI.
 - Le contrat public d'intégration RavenRetro doit être documenté, versionné et vérifiable par des tests de conformité. Fournir un SDK minimal, un exemple synthétique indépendant et la procédure de compilation/enregistrement d'un cœur externe à partir de la phase 2. Le SDK expose les exigences d'intégration, sans dupliquer les en-têtes canoniques des cœurs ni inventer une ABI matérielle concurrente. Prévoir règles de compatibilité, négociation des capacités, gestion des versions incompatibles et erreurs. La validation doit pouvoir s'exécuter sans RavenHybride.
 - Intégrer les cœurs par une méthode de build maîtrisée et reproductible. L'architecture universelle ne signifie pas le chargement à l'exécution de bibliothèques arbitraires ni la compatibilité avec tout binaire. Tout mécanisme d'extension dynamique nécessiterait une décision distincte.
+- Prévoir dans le SDK de phase 2 une capacité de succès facultative : identification du système et du contenu, accès mémoire borné en lecture seule aux régions exposées par le cœur, observation cohérente au pas de trame et événements de cycle de vie. Le cœur peut ne pas l'implémenter ; cela ne bloque jamais son intégration à RavenRetro. Les identifiants spécifiques à un fournisseur et les règles de mapping restent dans achievements/providers/.
 - Si les cœurs partagent le même contrat, utiliser un seul chemin commun. Un adaptateur propre à un cœur n'est créé que si une différence ABI constatée le justifie. Ne pas inventer des fonctions ou des capacités que le cœur n'expose pas.
 - Éviter les appels JNI/FFI par instruction, échantillon ou pixel, les copies inutiles et les allocations répétées. Grouper les transferts via des buffers dont la propriété et la synchronisation sont définies.
 
@@ -61,6 +63,15 @@ Chaque dossier et sous-dossier possède un rôle exclusif. L'arborescence initia
 | rust/validation/ | Vérification des formats, tailles et entrées non fiables |
 | rust/persistence/ | Écriture atomique, intégrité, validation et encapsulation des sauvegardes |
 | sdk/ | Contrat public d'intégration, en-têtes propres à l'hôte et exemple synthétique minimal, à implémenter en phase 2 |
+| achievements/android/ui/ | Interface des succès, historique de session, progression et notifications |
+| achievements/android/account/ | État du compte facultatif, interaction de connexion et stockage sécurisé des jetons |
+| achievements/native/session/ | Cycle de vie du module de succès et coordination avec la session d'émulation |
+| achievements/native/memory/ | Observation bornée, en lecture seule, des capacités mémoire du cœur |
+| achievements/providers/retroachievements/client/ | Intégration de la bibliothèque officielle rcheevos et événements du service |
+| achievements/providers/retroachievements/mapping/ | Identification du contenu et correspondance des adresses attendues par RetroAchievements |
+| achievements/providers/retroachievements/network/ | Adaptation asynchrone HTTPS du client et traitement des erreurs réseau |
+| achievements/providers/retroachievements/hardcore/ | Exigences de conformité Hardcore/Casual propres à RetroAchievements |
+| achievements/tests/ | Tests locaux du module et fixtures synthétiques sans accès au service réel par défaut |
 | tests/toolchain/ | Preuves de compilation, édition de liens et exécution interlangage |
 | tests/integration/ | Scénarios de bout en bout et contrats entre modules |
 | tests/native/ | Tests transversaux C++, Rust, ABI et JNI |
@@ -87,6 +98,15 @@ Chaque dossier et sous-dossier possède un rôle exclusif. L'arborescence initia
 - Utiliser le sélecteur système Android (SAF). Traiter URI, noms, extensions, tailles et contenus comme non fiables. Ne pas demander d'accès global au stockage sans nécessité.
 - Séparer les sauvegardes persistantes du jeu et les états instantanés. Respecter les formats du cœur ; si un conteneur frontend est nécessaire, identifier sa version, le cœur, la compatibilité et le contenu du jeu sans stocker la ROM. Valider avant restauration, ne jamais écraser une sauvegarde saine en cas d'échec. Les écritures importantes doivent être atomiques ou disposer d'une stratégie de récupération vérifiée.
 - Ne pas enregistrer de chemin confidentiel, ROM, contenu de sauvegarde, clé ou donnée personnelle dans les logs. Fonctionnement local sans compte obligatoire ; réseau, télémétrie et services distants ne sont ajoutés que sur demande explicite.
+
+### Succès universels
+
+- L'interface et l'observation de session sont communes ; les protocoles, identifiants, mapping et règles spécifiques restent dans le fournisseur. Pas d'abstraction spéculative pour un second fournisseur et pas de duplication dans features/, android/ ou native/ à la racine. Le module se connecte au contrat public de l'hôte, jamais directement aux internes d'un cœur.
+- Utiliser rcheevos, bibliothèque C officielle de RetroAchievements (MIT), via rc_client, en vérifiant version, provenance, dépendances et licence avant intégration. Préserver les notices. Ne pas réimplémenter les déclencheurs, le protocole ou la logique de vérification du service. Utiliser l'empreinte attendue par le fournisseur sans transférer le fichier de jeu lui-même.
+- L'accès mémoire se fait en lecture seule, borné, avec contexte de session et synchronisation définis. Ne jamais fabriquer une donnée manquante ni écrire dans la RAM pour évaluer un succès. Si le cœur ou le contenu ne dispose pas des capacités nécessaires, afficher l'indisponibilité des succès et continuer l'émulation normalement.
+- Le service est activé explicitement. Les jetons restent dans un stockage Android protégé par le Keystore, jamais en clair dans DataStore, Git, ni les logs. Les communications utilisent HTTPS, identifiant client exact, erreurs asynchrones et annulation ; ne jamais bloquer l'émulation ou exposer des données privées en cas de perte réseau. Distinguer détection locale et confirmation du serveur.
+- Commencer par Casual pour valider l'intégration. Le mode Hardcore exige les restrictions en vigueur de RetroAchievements, appliquées par l'hôte sur tous les chemins (états instantanés chargés, rewind, triche, ralentissement et autres actions proscrites selon les exigences officielles). Ne jamais simuler une conformité, un déblocage, une réponse serveur ou une identité de client reconnu. La reconnaissance Hardcore doit être confirmée par le service avant annonce ; toute communication externe du mainteneur nécessite son accord.
+- Prévoir des tests synthétiques du mapping, lecture hors limites, identifiant de jeu, sessions, désactivation, erreurs réseau, authentification, séparation Casual/Hardcore et préservation de sauvegardes. Aucun succès de compte réel ne doit être généré par un test automatisé. Sources de référence : [guide rc_client](https://github.com/RetroAchievements/rcheevos/wiki/rc_client-integration), [exigences Hardcore](https://docs.retroachievements.org/general/hardcore-compliance-requirements).
 
 ## 5. Simplicité, refactorisation et style
 

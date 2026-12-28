@@ -15,6 +15,7 @@ Construire un frontend universel, indépendant de la logique matérielle des con
 - Utilisation de l'ABI C publique existante de chaque cœur, sans recopier son implémentation ou inventer un second modèle matériel. Les contrats et artefacts des cœurs sont versionnés dans leurs dépôts respectifs.
 - Aucun SQL, SQLite, Room, service de base de données, compte obligatoire, catalogue ou bibliothèque de jeux intégrée. Aucun jeu, ROM commerciale, BIOS, firmware propriétaire, service de téléchargement de jeux ou acquisition automatique de contenu.
 - Ouverture de fichiers sélectionnés par l'utilisateur via le Storage Access Framework (SAF). Réglages DataStore, sauvegardes et états instantanés dans des fichiers.
+- Module universel de succès optionnel, indépendant des cœurs et des fournisseurs. RetroAchievements, intégré via sa bibliothèque officielle rcheevos (rc_client), est le premier fournisseur. L'émulation locale reste fonctionnelle sans compte, connexion ni fournisseur.
 - Aucune réécriture anticipée des cœurs, aucun JIT frontend, aucun backend supplémentaire sans besoin démontré, aucune nouvelle plateforme avant la validation Android.
 
 La priorité est une première expérience de bout en bout fiable, puis l'intégration progressive des autres cœurs. La précision matérielle appartient au cœur ; RavenRetro doit préserver ses contrats, son temps émulé et ses données.
@@ -31,6 +32,7 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 | 5 | Expérience Android complète | Navigation, contrôles, paramètres, skins et diagnostics cohérents | À faire |
 | 6 | Audio, vidéo et performance | Mesures sur appareils réels et stabilité prolongée | À faire |
 | 7 | Intégration progressive des cœurs | Chaque cœur supplémentaire satisfait la matrice de compatibilité | À faire |
+| 7 bis | Succès universels et RetroAchievements | Module optionnel validé sur un premier cœur compatible ; conformité Hardcore séparée | À faire |
 | 8 | Robustesse, sécurité et compatibilité Android | Environnement de distribution validé, absence de défaut bloquant | À faire |
 | 9 | Distribution initiale Android | APK signé, sources correspondantes, documentation et CI vérifiées | À faire |
 | 10 | Évolution maîtrisée | Améliorations justifiées par les mesures et besoins réels | Conditionnelle |
@@ -84,6 +86,7 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 - [ ] Examiner la documentation et les en-têtes publics versionnés de l'ABI C des cœurs à intégrer. Identifier types, version, symboles, capacités, initialisation, exécution, arrêt, entrées et sorties, propriétés mémoire et erreurs réellement exposées.
 - [ ] Définir une stratégie d'intégration reproductible des artefacts versionnés (sources ou bibliothèques selon le contrat), avec compatibilité ABI, traçabilité, intégrité et vérification des licences. Ne pas intégrer une bibliothèque native téléchargée arbitrairement à l'exécution.
 - [ ] Définir et publier le contrat d'intégration RavenRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
+- [ ] Prévoir et documenter dans le contrat public une capacité facultative de succès, indépendante de tout fournisseur : identifiant matériel du système, identification du contenu, régions de mémoire accessibles en lecture seule, tailles et sémantique d'adresses, observation cohérente à la trame et événements de session. Tester avec le cœur synthétique le contrat de lecture, les limites et l'absence de capacité. Aucun fournisseur réseau n'est implémenté par anticipation.
 - [ ] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de RavenHybride ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
 - [ ] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans RavenHybride, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
 - [ ] Créer un registre natif des cœurs intégrés et des capacités réellement disponibles. Une extension de fichier ne suffit jamais à valider un contenu ou choisir irrévocablement un cœur.
@@ -93,7 +96,7 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 - [ ] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
 - [ ] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
 
-**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur.
+**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur. La capacité facultative de lecture mémoire et d'observation de session est vérifiée avec le cœur synthétique ; un cœur qui ne l'expose pas reste intégrable.
 
 **Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/ (marqueur initial ; SDK à implémenter à cette phase), tests/native/, tests/integration/, docs/.
 
@@ -190,10 +193,38 @@ Pour chaque nouveau cœur :
 - [ ] Vérifier le rendu multi-écrans, ratios et commandes spécifiques lorsque le cœur les expose ; vérifier les configurations de téléphone, tablette et orientation pertinentes.
 - [ ] Mesurer la cadence et la stabilité avec des scénarios synthétiques propres. Vérifier les régressions des cœurs déjà intégrés.
 - [ ] Documenter les capacités vérifiées, fonctions non supportées, appareils testés, versions de l'ABI et limites, dans une fiche de compatibilité de docs/.
+- [ ] Si le cœur expose la capacité facultative de succès, vérifier le mapping mémoire et l'identification du contenu sur les systèmes pris en charge par le fournisseur ; documenter séparément l'état de compatibilité succès. Un cœur sans succès reste utilisable.
 
 **Validation de sortie par cœur :** l'ensemble des tests exigés par ses capacités passe, la compatibilité effective est documentée et l'intégration ne dégrade pas les cœurs précédents. Les fonctions partielles sont explicitement identifiées. Une compilation ou un simple démarrage ne suffit pas à déclarer une console supportée.
 
 **Dossiers :** native/core-host/, features/emulation/, native/graphics/, native/audio/, native/input/, tests/integration/, docs/.
+
+## Phase 7 bis - Succès universels et RetroAchievements
+
+**Objectif :** intégrer un module de succès universel dans achievements/, indépendant des cœurs et des services externes, dont RetroAchievements est le premier fournisseur. L'interface, l'observation de session et le contrat de capacités restent réutilisables sans construire une infrastructure de fournisseurs non utilisés.
+
+Ce chantier dépend des phases 2 à 4 et d'une première session réelle stable. Il peut avancer dès qu'un cœur compatible est disponible, sans attendre la totalité des cœurs de la phase 7. La conformité Hardcore et la disponibilité du service sont distinctes de la validation de l'émulation locale.
+
+### Travaux
+
+- [ ] Vérifier les règles officielles, la licence MIT et la provenance de rcheevos. Verrouiller une version compatible et préserver ses notices. Employer rc_client et ses mécanismes de hachage, exécution et événements ; ne pas recopier le code d'un autre émulateur ni réimplémenter le protocole.
+- [ ] Construire le module optionnel achievements/ : interface Android et compte, session native et observation mémoire commune ; mapping, client, réseau et conformité propres à RetroAchievements dans providers/retroachievements/. Le cœur reste indépendant du service.
+- [ ] Identifier le système et le contenu du jeu conformément au hachage officiel du fournisseur à partir des fichiers choisis par l'utilisateur. Ne transmettre ni ROM, BIOS ni sauvegarde au fournisseur. Gérer jeu inconnu, fichier invalide et système non pris en charge.
+- [ ] Adapter la lecture mémoire en lecture seule au contrat du SDK : plages, tailles, adresses, timing de trame, durée de vie et valeurs retournées. Évaluer les succès au bon point de la session indépendamment du taux de rafraîchissement de l'interface. Tester aussi le refus d'une capacité non exposée, sans modifier la mémoire émulée.
+- [ ] Implémenter les callbacks asynchrones HTTPS, l'identité client et sa version, le cycle de vie et les erreurs réseau selon rc_client. Gérer annulation, changement de session, indisponibilité, retry officiel et déconnexion sans bloquer la boucle d'émulation. Ne pas simuler de succès ni de réponses serveur.
+- [ ] Fournir une activation volontaire, connexion/déconnexion, gestion du jeton protégé via Android Keystore, confidentialité et suppression locale des identifiants lors de la déconnexion. Aucun compte obligatoire ni appel à RetroAchievements lorsque le service est désactivé.
+- [ ] Présenter les listes de succès et progression, notifications de déblocage, distinction détection/confirmation, mode Casual/Hardcore et classements lorsque supportés. Ne pas créer de bibliothèque de jeux, de catalogue global ou de téléchargement de contenus.
+- [ ] Valider d'abord en Casual avec scénarios synthétiques et réponses de test isolées. Les tests automatisés ne soumettent aucun résultat sur un compte réel. Réaliser les essais réels autorisés séparément avec un cœur et un contenu pris en charge.
+- [ ] Implémenter ensuite la politique Hardcore selon les exigences officielles en vigueur : vérifier les capacités et paramètres du cœur, bloquer au niveau hôte les actions proscrites pendant une session Hardcore, dont chargement d'états, triche, rewind, ralentissement et avance image par image lorsque interdites. Une transition de mode doit être explicite, respecter les exigences de réinitialisation applicables et ne pas falsifier la progression. Les sauvegardes de jeu légitimes restent préservées.
+- [ ] Demander la reconnaissance du client et la validation Hardcore par la procédure officielle de RetroAchievements uniquement après accord du propriétaire. Ne pas annoncer de support Hardcore reconnu avant confirmation. En l'absence d'approbation ou d'une capacité requise, limiter l'intégration aux modes réellement autorisés et validés, sans pénaliser l'émulation locale.
+- [ ] Tester identification, mapping et lectures bornées, succès synthétiques, changement de cœur, pause/reprise et fermeture, modes Casual/Hardcore, sessions expirées, erreurs serveur, perte réseau, stockage et masquage des jetons. Vérifier la régression des sauvegardes et de l'émulation avec le module activé et désactivé.
+- [ ] Documenter la compatibilité des succès par cœur, les informations transmises, la version de rcheevos, les restrictions de chaque mode, les limitations et preuves de reconnaissance.
+
+**Validation de sortie :** le module de succès peut être activé et désactivé sans perturber l'émulation ; un premier cœur compatible évalue correctement des succès d'un contenu pris en charge et les soumissions autorisées sont vérifiées par le service. Les modes et systèmes non validés restent indiqués comme indisponibles. Le mode Hardcore n'est annoncé qu'après respect des règles et reconnaissance confirmée. Un retard externe ne bloque pas une release d'émulation locale si la capacité non validée reste désactivée et documentée.
+
+**Dossiers :** achievements/android/, achievements/native/, achievements/providers/retroachievements/, achievements/tests/, sdk/, tests/integration/, docs/.
+
+**Références :** [rcheevos et rc_client](https://github.com/RetroAchievements/rcheevos/wiki/rc_client-integration), [licence MIT](https://github.com/RetroAchievements/rcheevos/blob/develop/LICENSE), [exigences de conformité Hardcore](https://docs.retroachievements.org/general/hardcore-compliance-requirements).
 
 ## 11. Phase 8 - Robustesse, sécurité et compatibilité Android
 
@@ -207,7 +238,7 @@ Pour chaque nouveau cœur :
 - [ ] Vérifier API Android cibles et permissions minimales, compatibilité ARM64, bibliothèques natives et exigences de taille de pages mémoire applicables à la distribution retenue. Ne pas supposer que la compatibilité d'une ABI vaut sur tous les appareils.
 - [ ] Vérifier la matrice Android définie en phase 0 sur appareils réels et émulateurs appropriés : version Android, GPU, taille d'écran, commandes externes, interruptions et reprise. Tester le chemin réel d'installation et de mise à jour.
 - [ ] Auditer dépendances et licences, droits sur les ressources, intégrité des artefacts, mécanismes de build et absence de secrets. Documenter les attributions et les obligations de distribution AGPL.
-- [ ] Vérifier confidentialité : aucun compte obligatoire, aucune télémétrie non approuvée, pas de contenu de fichier utilisateur, secret ou chemin confidentiel divulgué dans les diagnostics.
+- [ ] Vérifier confidentialité : aucun compte obligatoire, aucune télémétrie non approuvée, pas de contenu de fichier utilisateur, secret ou chemin confidentiel divulgué dans les diagnostics. Si RetroAchievements est activé, vérifier le stockage des jetons, les communications autorisées, la séparation Casual/Hardcore et l'absence de communication à la désactivation.
 - [ ] Vérifier CI de build et tests, processus de signalement de vulnérabilité, critères de compatibilité et absence de défaut critique ou bloquant non résolu.
 
 **Validation de sortie :** audit terminé, correctifs nécessaires validés, matrice de compatibilité tracée, tests de données et de cycle de vie verts. Aucun défaut connu bloquant sur les appareils annoncés comme supportés. Les limites et vérifications impossibles sont explicites.
@@ -218,7 +249,7 @@ Pour chaque nouveau cœur :
 
 ### Travaux
 
-- [ ] Arrêter le périmètre de la première version réellement livrable : cœurs validés, capacités, appareils, fonctionnalités et limites. Confirmer le numéro de version et la stratégie de distribution.
+- [ ] Arrêter le périmètre de la première version réellement livrable : cœurs validés, capacités, appareils, fonctionnalités et limites, dont le support des succès et les modes RetroAchievements confirmés ou indisponibles. Confirmer le numéro de version et la stratégie de distribution.
 - [ ] Documenter compilation reproductible, installation, sélection de fichiers, sauvegardes/import/export, support et procédures de diagnostic. Maintenir le README institutionnel stable.
 - [ ] Finaliser identifiant Android, versionCode/versionName, signature de release et conservation de la clé hors dépôt. Distinguer APK de développement et artefact signé de production. AAB uniquement si la distribution retenue le nécessite.
 - [ ] Exécuter la CI complète sur le commit candidat ; vérifier tous les tests critiques, le build et la signature de l'artefact. Tester l'APK signé sur ARM64 réel, installation propre et mise à jour, données et permissions conservées.
@@ -237,7 +268,7 @@ Cette phase ne constitue pas un engagement à développer automatiquement chaque
 - Améliorer les capacités avancées de jeu uniquement si elles sont prises en charge par le cœur et demandées : accélération, rewind, fonctions de liaison, périphériques ou filtres supplémentaires. Vérifier limites, intégrité des états, performances et sécurité avant annonce.
 - Évaluer les ABI Android supplémentaires ou un backend de repli uniquement après une demande et des données de compatibilité concrètes.
 - Envisager une autre plateforme uniquement après une version Android validée. Réutiliser l'hôte natif et l'ABI C quand cela est techniquement justifié ; ne pas engager de frontend multiplateforme par anticipation.
-- Aucun nouveau service distant, téléchargement de contenus commerciaux, bibliothèque de jeux, SQL ou compte imposé. Toute intégration réseau fait l'objet d'une décision distincte et d'un audit de confidentialité.
+- Aucun nouveau service distant au-delà des intégrations explicitement approuvées, téléchargement de contenus commerciaux, bibliothèque de jeux, SQL ou compte imposé. Toute intégration réseau fait l'objet d'une décision distincte et d'un audit de confidentialité.
 
 ## 14. Matrice de validation permanente
 
@@ -249,6 +280,7 @@ Cette phase ne constitue pas un engagement à développer automatiquement chaque
 | Android | Tests de navigation, cycle de vie, rotation, reprise et installations réelles |
 | Cœurs | Scénarios synthétiques, capacités vérifiées individuellement, versions identifiées |
 | Données | Import/export, reprise, compatibilité, corruption et écritures interrompues |
+| Succès | Capacité SDK, mapping et lecture mémoire, confidentialité, tests isolés, intégration et modes réellement validés |
 | Rendu/audio | Captures ou traces fonctionnelles, synchronisation et mesures sur matériel réel |
 | Sécurité | Entrées invalides, sanitizers compatibles, absence de secrets et permissions minimales |
 | Performances | Baseline reproductible, comparaison avant/après, limites explicites |

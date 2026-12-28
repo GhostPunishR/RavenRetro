@@ -1,6 +1,6 @@
 # Politique de sécurité
 
-La sécurité des frontières natives, des fichiers utilisateur et des sauvegardes est une priorité de RavenRetro.
+La sécurité des frontières natives, des fichiers utilisateur et des sauvegardes est une priorité de RavenRetro. Cela inclut les intégrations optionnelles de succès, leurs lectures mémoire bornées, le stockage des jetons et la séparation des modes Casual et Hardcore. Ne jamais joindre d'identifiants RetroAchievements, données de session ou jetons aux rapports publics.
 
 ## Versions et périmètre
 
