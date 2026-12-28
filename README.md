@@ -34,7 +34,7 @@ L'application est conçue comme un frontend universel. Le projet **[RavenHybride
 | Commandes | Entrées tactiles, manettes et dispositions adaptées aux consoles |
 | Audio et vidéo | Présentation native, surfaces adaptées aux écrans des consoles, synchronisation et faible latence |
 | Personnalisation | Paramètres et apparence de l'interface, sans dépendance au modèle matériel d'un cœur |
-| Succès | Système optionnel et indépendant des cœurs, avec RetroAchievements comme premier fournisseur |
+| Succès | Succès RetroAchievements optionnels, indépendants de la provenance des cœurs |
 | Sauvegardes | Sauvegardes de jeu et états instantanés distincts, avec intégrité et maîtrise des données |
 | Fichiers | Ouverture des fichiers sélectionnés par l'utilisateur via le sélecteur système Android |
 | Confidentialité | Fonctionnement local, sans compte obligatoire ni base de données SQL |
@@ -73,7 +73,7 @@ Le frontend ne réimplémente pas les cœurs et ne dépend pas de leurs détails
 | [native/](native/) | Hôte des cœurs, JNI, rendu, audio, cadence et transmission des commandes |
 | [rust/](rust/) | Validation des données et persistance sécurisée |
 | [sdk/](sdk/) | Contrat public et intégration des cœurs externes |
-| [achievements/](achievements/) | Module autonome de succès et intégrations de fournisseurs |
+| [achievements/](achievements/) | Module autonome de succès via RetroAchievements |
 | [tests/](tests/) | Vérifications de la toolchain, contrats et intégration |
 | [benchmarks/](benchmarks/) | Mesures reproductibles de performance |
 | [tools/](tools/) | Outils de développement et de validation |
@@ -101,7 +101,7 @@ RavenRetro ne fournit ni jeux, ni ROMs commerciales, ni BIOS ou firmware propri�
 
 Le code original de RavenRetro est distribué sous [GNU Affero General Public License version 3 uniquement](LICENSE) (SPDX : `AGPL-3.0-only`).
 
-Les services de succès en ligne sont facultatifs. Leur utilisation nécessite l'accord et, le cas échéant, le compte du fournisseur ; l'émulation locale reste indépendante du service.
+RetroAchievements est le seul service de succès en ligne prévu. Son utilisation est facultative et nécessite l'accord de l'utilisateur et un compte RetroAchievements ; l'émulation locale reste indépendante du service.
 
 RavenRetro est indépendant des fabricants de consoles et n'est affilié à aucun d'entre eux. Les marques et contenus tiers appartiennent à leurs titulaires respectifs. Les conditions de licence et les attributions applicables aux composants doivent être respectées lors de toute intégration ou distribution.
 
