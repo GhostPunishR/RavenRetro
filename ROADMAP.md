@@ -6,7 +6,7 @@ Cette feuille de route décrit les objectifs, pas des fonctionnalités déjà im
 
 ## 1. Objectif et périmètre
 
-Construire une application indépendante de la logique matérielle des consoles, capable d'accueillir progressivement les cœurs d'émulation de RavenHybride et d'autres cœurs autorisés compatibles avec le contrat d'intégration retenu.
+Construire un frontend universel, indépendant de la logique matérielle des consoles. RavenHybride est le premier fournisseur de cœurs mais ne constitue pas une dépendance obligatoire : des développeurs externes doivent pouvoir intégrer leurs propres cœurs via le contrat d'intégration public, dans le respect des licences compatibles.
 
 - Android natif en premier, ARM64 prioritaire. Téléphones, tablettes et appareils pliables pris en compte.
 - Kotlin, Jetpack Compose, Material 3 Adaptive et Navigation 3 pour l'expérience Android.
@@ -25,7 +25,7 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 | --- | --- | --- | --- |
 | 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | À faire |
 | 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | À faire |
-| 2 | Hôte multicœur et ABI C | Gestion complète et sûre d'une session de test | À faire |
+| 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | À faire |
 | 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | À faire |
 | 4 | Persistance, sauvegardes et reprise | Sauvegarde/restauration fiable, intégrité et erreurs vérifiées | À faire |
 | 5 | Expérience Android complète | Navigation, contrôles, paramètres, skins et diagnostics cohérents | À faire |
@@ -77,12 +77,15 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 
 ## 5. Phase 2 - Hôte multicœur et contrat ABI C
 
-**Objectif :** disposer d'un hôte capable d'intégrer un cœur par son contrat public, avec une gestion sûre des sessions et des ressources.
+**Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
 
 ### Travaux
 
 - [ ] Examiner la documentation et les en-têtes publics versionnés de l'ABI C des cœurs à intégrer. Identifier types, version, symboles, capacités, initialisation, exécution, arrêt, entrées et sorties, propriétés mémoire et erreurs réellement exposées.
 - [ ] Définir une stratégie d'intégration reproductible des artefacts versionnés (sources ou bibliothèques selon le contrat), avec compatibilité ABI, traçabilité, intégrité et vérification des licences. Ne pas intégrer une bibliothèque native téléchargée arbitrairement à l'exécution.
+- [ ] Définir et publier le contrat d'intégration RavenRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
+- [ ] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de RavenHybride ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
+- [ ] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans RavenHybride, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
 - [ ] Créer un registre natif des cœurs intégrés et des capacités réellement disponibles. Une extension de fichier ne suffit jamais à valider un contenu ou choisir irrévocablement un cœur.
 - [ ] Implémenter une machine d'états de session explicite : inactive, chargement, prête, en cours, pause, fermeture, erreur. Vérifier transitions, annulation et libération après erreur partielle.
 - [ ] Définir la coordination hôte/cœur, l'arrêt propre, les règles de threading et les points de synchronisation nécessaires ; préserver le temps émulé du cœur.
@@ -90,9 +93,9 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 - [ ] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
 - [ ] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
 
-**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur.
+**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur.
 
-**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, tests/native/, tests/integration/.
+**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/ (à créer à cette phase), tests/native/, tests/integration/, docs/.
 
 ## 6. Phase 3 - Première session réelle
 
@@ -178,7 +181,8 @@ Les intégrations sont conditionnées par l'état réel et les contrats publics 
 
 Pour chaque nouveau cœur :
 
-- [ ] Vérifier licence, provenance, version, artefact, contrat C et compatibilité ARM64.
+- [ ] Vérifier licence, provenance, version, artefact, contrat C et compatibilité ARM64, que le cœur provienne de RavenHybride ou d'un développeur externe.
+- [ ] Exécuter les tests de conformité SDK et documenter les éventuelles différences ABI ainsi que les adaptations nécessaires ; ne pas présumer que toute ABI C est compatible.
 - [ ] Recenser les capacités : contenu accepté, nombre d'écrans, pixels, audio, boutons, périphériques, sauvegardes, états instantanés et éventuelles exigences de fichiers utilisateur.
 - [ ] Intégrer le cœur dans le registre sans dupliquer l'hôte. Documenter les adaptations nécessaires ; mutualiser uniquement les responsabilités réellement communes.
 - [ ] Vérifier l'ouverture, les erreurs de format, la session complète, les entrées, la vidéo, l'audio et la synchronisation.

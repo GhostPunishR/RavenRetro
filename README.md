@@ -2,7 +2,7 @@
 
 # RavenRetro
 
-**Émulation rétro multicœur · Android natif**
+**Frontend universel d'émulation rétro multicœur · Android natif**
 
 *Une application, des cœurs indépendants, une expérience unifiée.*
 
@@ -23,7 +23,7 @@
 
 **RavenRetro** est un projet d'application native dédiée à l'émulation des consoles rétro. Il réunit des cœurs indépendants derrière une interface commune, avec Android comme première plateforme cible.
 
-L'application est conçue pour accueillir les cœurs du projet **[RavenHybride](https://github.com/GhostPunishR/RavenHybride)** et d'autres cœurs compatibles avec son contrat d'intégration. Chaque cœur reste responsable de son modèle matériel et de son exécution. RavenRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
+L'application est conçue comme un frontend universel. Le projet **[RavenHybride](https://github.com/GhostPunishR/RavenHybride)** en est le premier fournisseur de cœurs, mais n'est pas une dépendance obligatoire. Les développeurs tiers doivent pouvoir intégrer leurs propres cœurs via un contrat public, documenté et versionné, sous réserve de compatibilité technique et de licence. Chaque cœur reste responsable de son modèle matériel et de son exécution. RavenRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
 
 ## Expérience et principes
 

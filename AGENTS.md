@@ -5,7 +5,7 @@ Ces règles s'appliquent à l'ensemble du dépôt et à tous les agents et contr
 ## 1. Identité et périmètre
 
 - RavenRetro est une application native d'émulation multicœur, multilangage et modulaire. Android est la première plateforme cible ; le code natif doit rester portable lorsque cela répond à un besoin réel.
-- Le projet est un frontend indépendant. Les cœurs d'émulation résident dans leurs dépôts respectifs et exposent une ABI C. RavenRetro ne réimplémente pas leur matériel, leur interpréteur, leur JIT, leur précision ni leurs règles de timing.
+- Le projet est un frontend universel et indépendant. RavenHybride est le premier fournisseur de cœurs, jamais une dépendance obligatoire. Les développeurs tiers doivent pouvoir intégrer leurs propres cœurs indépendamment de RavenHybride, sous réserve du contrat public, des capacités et des licences compatibles. Les cœurs d'émulation résident dans leurs dépôts respectifs et exposent une ABI C. RavenRetro ne réimplémente pas leur matériel, leur interpréteur, leur JIT, leur précision ni leurs règles de timing.
 - Intégrer les cœurs via leurs artefacts et leurs contrats publics versionnés. Ne pas modifier les dépôts des cœurs depuis une tâche RavenRetro sans demande explicite.
 - L'application ne contient aucune ROM commerciale, BIOS, firmware propriétaire, clé, catalogue ou bibliothèque de jeux intégrée, aucun service de téléchargement de jeux et aucune acquisition automatique de contenu. Seuls les fichiers sélectionnés par l'utilisateur sont ouverts. Les tests utilisent exclusivement des données originales synthétiques ou des ressources dont les droits sont vérifiés.
 - Aucun SQL, SQLite, Room ni serveur de base de données. Utiliser DataStore pour les réglages et des fichiers pour les sauvegardes, états instantanés et autres données locales justifiées.
@@ -23,6 +23,8 @@ Ces règles s'appliquent à l'ensemble du dépôt et à tous les agents et contr
 - ARM64 est la première cible. Déterminer le minSdk, le targetSdk, les ABI additionnelles et les capacités Vulkan réellement requises lors de la validation de la toolchain. Prévoir des messages explicites pour les appareils non compatibles ; ajouter un backend de repli seulement si le besoin est établi.
 - La communication suit Kotlin -> JNI -> hôte natif C++ -> ABI C du cœur. L'interface Kotlin délègue à l'hôte, jamais directement aux détails d'une console. L'hôte utilise les en-têtes publics canoniques des cœurs, pas une copie indépendante du contrat.
 - Vérifier la version, les capacités et les conventions de propriété mémoire de chaque ABI avant l'intégration. Utiliser des types de taille explicite et des handles opaques ; préciser durée de vie, tailles, alignement, codes de retour et responsable de libération des buffers. Ne laisser aucune exception C++ ou panique Rust traverser JNI/FFI.
+- Le contrat public d'intégration RavenRetro doit être documenté, versionné et vérifiable par des tests de conformité. Fournir un SDK minimal, un exemple synthétique indépendant et la procédure de compilation/enregistrement d'un cœur externe à partir de la phase 2. Le SDK expose les exigences d'intégration, sans dupliquer les en-têtes canoniques des cœurs ni inventer une ABI matérielle concurrente. Prévoir règles de compatibilité, négociation des capacités, gestion des versions incompatibles et erreurs. La validation doit pouvoir s'exécuter sans RavenHybride.
+- Intégrer les cœurs par une méthode de build maîtrisée et reproductible. L'architecture universelle ne signifie pas le chargement à l'exécution de bibliothèques arbitraires ni la compatibilité avec tout binaire. Tout mécanisme d'extension dynamique nécessiterait une décision distincte.
 - Si les cœurs partagent le même contrat, utiliser un seul chemin commun. Un adaptateur propre à un cœur n'est créé que si une différence ABI constatée le justifie. Ne pas inventer des fonctions ou des capacités que le cœur n'expose pas.
 - Éviter les appels JNI/FFI par instruction, échantillon ou pixel, les copies inutiles et les allocations répétées. Grouper les transferts via des buffers dont la propriété et la synchronisation sont définies.
 
@@ -58,6 +60,7 @@ Chaque dossier et sous-dossier possède un rôle exclusif. L'arborescence initia
 | native/input/ | Transmission des états de commandes normalisés au cœur |
 | rust/validation/ | Vérification des formats, tailles et entrées non fiables |
 | rust/persistence/ | Écriture atomique, intégrité, validation et encapsulation des sauvegardes |
+| sdk/ | Contrat public d'intégration, en-têtes propres à l'hôte et exemple synthétique minimal, à créer en phase 2 |
 | tests/toolchain/ | Preuves de compilation, édition de liens et exécution interlangage |
 | tests/integration/ | Scénarios de bout en bout et contrats entre modules |
 | tests/native/ | Tests transversaux C++, Rust, ABI et JNI |
