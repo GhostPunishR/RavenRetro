@@ -1,0 +1,54 @@
+name: "Intégration d'un cœur"
+description: "Proposer un cœur indépendant compatible avec le frontend universel."
+title: "[Core] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Le SDK public est prévu en phase 2. Consultez [CONTRIBUTING.md](https://github.com/GhostPunishR/RavenRetro/blob/main/CONTRIBUTING.md). Ne joignez aucune ROM commerciale, BIOS, firmware propriétaire ni binaire sans droit de redistribution."
+  - type: "input"
+    id: "core"
+    attributes:
+      label: "Nom du cœur et système"
+    validations:
+      required: true
+  - type: "input"
+    id: "repository"
+    attributes:
+      label: "Dépôt et version ou commit"
+      description: "Lien vers le code ou la provenance autorisée."
+    validations:
+      required: true
+  - type: "input"
+    id: "license"
+    attributes:
+      label: "Licence (identifiant SPDX si disponible)"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "abi"
+    attributes:
+      label: "Contrat ABI C"
+      description: "Version, documentation publique, symboles et différences avec le contrat d'intégration RavenRetro si connu."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "capabilities"
+    attributes:
+      label: "Capacités réellement disponibles"
+      description: "Vidéo, nombre d'écrans, audio, commandes, sauvegardes et états instantanés ; limites."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "build"
+    attributes:
+      label: "Compilation et vérifications"
+      description: "Commandes ARM64 et toolchain, résultats réellement exécutés, tests synthétiques et limites."
+    validations:
+      required: true
+  - type: "checkboxes"
+    id: "rights"
+    attributes:
+      label: "Provenance et droits"
+      options:
+        - label: "Les droits de redistribution et d'intégration du cœur sont établis ; aucune ressource propriétaire non autorisée n'est fournie."
+          required: true

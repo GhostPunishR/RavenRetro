@@ -1,0 +1,47 @@
+name: "Rapport de bug"
+description: "Signaler un dysfonctionnement reproductible de RavenRetro."
+title: "[Bug] "
+body:
+  - type: "markdown"
+    attributes:
+      value: "Vérifiez les issues existantes. Ne joignez ni ROM commerciale, sauvegarde personnelle, secret ni donnée confidentielle. Pour une vulnérabilité, consultez [SECURITY.md](https://github.com/GhostPunishR/RavenRetro/blob/main/SECURITY.md)."
+  - type: "input"
+    id: "version"
+    attributes:
+      label: "Version ou commit"
+      placeholder: "Version, branche ou SHA"
+    validations:
+      required: true
+  - type: "input"
+    id: "environment"
+    attributes:
+      label: "Environnement"
+      description: "Appareil, version Android, ABI et cœur si concernés ; ou système et toolchain de développement."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "reproduction"
+    attributes:
+      label: "Étapes de reproduction"
+      description: "Utilisez des données synthétiques ou décrivez les fichiers sans les joindre."
+    validations:
+      required: true
+  - type: "textarea"
+    id: "expected"
+    attributes:
+      label: "Résultat attendu"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "actual"
+    attributes:
+      label: "Résultat observé"
+    validations:
+      required: true
+  - type: "textarea"
+    id: "diagnostics"
+    attributes:
+      label: "Diagnostics expurgés"
+      description: "Logs, trace, message d'erreur, capture ou lien CI pertinent. Masquez toutes les informations sensibles."
+    validations:
+      required: false
