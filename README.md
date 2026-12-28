@@ -1,0 +1,106 @@
+<div align="center">
+
+# RavenRetro
+
+**Émulation rétro multicœur · Android natif**
+
+*Une application, des cœurs indépendants, une expérience unifiée.*
+
+[![Android](https://img.shields.io/badge/Plateforme-Android-3DDC84?logo=android&logoColor=white)](app/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Interface-7F52FF?logo=kotlin&logoColor=white)](android/)
+[![C++26](https://img.shields.io/badge/C%2B%2B26-H%C3%B4te%20natif-00599C?logo=cplusplus&logoColor=white)](native/)
+[![Rust](https://img.shields.io/badge/Rust-S%C3%A9curit%C3%A9%20des%20donn%C3%A9es-000000?logo=rust&logoColor=white)](rust/)
+[![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?logo=vulkan&logoColor=white)](native/graphics/)
+
+**[Publications](https://github.com/GhostPunishR/RavenRetro/releases) · [Documentation](docs/) · [Signaler un problème](https://github.com/GhostPunishR/RavenRetro/issues)**
+
+</div>
+
+---
+
+## À propos
+
+**RavenRetro** est un projet d'application native dédiée à l'émulation des consoles rétro. Il réunit des cœurs indépendants derrière une interface commune, avec Android comme première plateforme cible.
+
+L'application est conçue pour accueillir les cœurs du projet **[RavenHybride](https://github.com/GhostPunishR/RavenHybride)** et d'autres cœurs compatibles avec son contrat d'intégration. Chaque cœur reste responsable de son modèle matériel et de son exécution. RavenRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
+
+## Expérience et principes
+
+| Domaine | Orientation du projet |
+| --- | --- |
+| Interface | Expérience Android native, adaptative et cohérente sur téléphone, tablette et appareil pliable |
+| Émulation | Intégration de cœurs indépendants via leur ABI C existante, selon leurs capacités |
+| Commandes | Entrées tactiles, manettes et dispositions adaptées aux consoles |
+| Audio et vidéo | Présentation native, surfaces adaptées aux écrans des consoles, synchronisation et faible latence |
+| Personnalisation | Paramètres et apparence de l'interface, sans dépendance au modèle matériel d'un cœur |
+| Sauvegardes | Sauvegardes de jeu et états instantanés distincts, avec intégrité et maîtrise des données |
+| Fichiers | Ouverture des fichiers sélectionnés par l'utilisateur via le sélecteur système Android |
+| Confidentialité | Fonctionnement local, sans compte obligatoire ni base de données SQL |
+
+> Ce tableau présente les objectifs permanents du projet, et non la liste des fonctions déjà disponibles. Ce README décrit l'identité et l'architecture pérennes de RavenRetro ; les consoles prises en charge, les appareils compatibles et les fonctionnalités livrées sont précisés dans les notes des versions publiées.
+
+## Architecture
+
+```text
+Interface Android (Kotlin / Jetpack Compose)
+                  │
+                  ▼
+             JNI / C++
+                  │
+                  ▼
+            Hôte multicœur
+           /       │       \
+          /        ▼        \
+      Vulkan      ABI C      Oboe
+      Shaders       │        Audio
+                    ▼
+      Cœurs d'émulation indépendants
+
+      Rust : validation et persistance
+```
+
+Le frontend ne réimplémente pas les cœurs et ne dépend pas de leurs détails internes. Les échanges utilisent des contrats explicites et versionnés. Le rendu natif est séparé de l'interface Android ; les frontières entre langages sont conçues pour limiter les appels et copies inutiles.
+
+### Organisation du dépôt
+
+| Dossier | Responsabilité |
+| --- | --- |
+| [app/](app/) | Point d'entrée et assemblage de l'application |
+| [features/](features/) | Fonctionnalités et écrans classés par responsabilité |
+| [android/](android/) | Design, navigation, cycle de vie, fichiers, paramètres et intégration Android |
+| [native/](native/) | Hôte des cœurs, JNI, rendu, audio, cadence et transmission des commandes |
+| [rust/](rust/) | Validation des données et persistance sécurisée |
+| [tests/](tests/) | Vérifications de la toolchain, contrats et intégration |
+| [benchmarks/](benchmarks/) | Mesures reproductibles de performance |
+| [tools/](tools/) | Outils de développement et de validation |
+| [gradle/](gradle/) | Configuration de compilation Android |
+| [docs/](docs/) | Documentation, décisions et preuves techniques |
+| [.github/workflows/](.github/workflows/) | Intégration continue |
+
+## Publications et installation
+
+Les distributions officielles, lorsqu'elles sont disponibles, se trouvent dans les **[Releases GitHub](https://github.com/GhostPunishR/RavenRetro/releases)**. Consultez les notes de publication pour connaître les plateformes, les exigences techniques et les limitations de chaque version.
+
+Utilisez uniquement des jeux et fichiers que vous êtes autorisé à utiliser. Exportez vos sauvegardes avant une désinstallation ou un changement de version nécessitant une migration.
+
+## Développement
+
+La chaîne de compilation cible Gradle Kotlin DSL, Android NDK, CMake/Ninja et Cargo. Python est réservé à l'outillage et aux vérifications.
+
+Les prérequis, versions de la toolchain et commandes de compilation sont documentés dans [docs/](docs/) à mesure de leur validation. L'arborescence seule ne constitue pas une application compilable ni une publication.
+
+Les contributions respectent les règles du projet dans [AGENTS.md](AGENTS.md) : responsabilité unique des modules, compatibilité ABI, tests de régression, sécurité et performances mesurées.
+
+## Sécurité, confidentialité et droits
+
+RavenRetro ne fournit ni jeux, ni ROMs commerciales, ni BIOS ou firmware propriétaire. Il ne contient pas de bibliothèque ou de catalogue de jeux intégré et n'assure pas le téléchargement de jeux. L'utilisateur sélectionne ses propres fichiers.
+
+RavenRetro est indépendant des fabricants de consoles et n'est affilié à aucun d'entre eux. Les marques et contenus tiers appartiennent à leurs titulaires respectifs. Les conditions de licence et les attributions applicables aux composants doivent être respectées lors de toute intégration ou distribution.
+
+---
+
+<div align="center">
+
+**RavenRetro · By GhostPunishR**
+
+</div>
