@@ -1,0 +1,17 @@
+# Normalisation des fichiers texte entre Windows, Linux et macOS.
+* text=auto eol=lf
+
+# Lanceurs Windows.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Formats binaires (ne pas normaliser les octets).
+*.png binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.jar binary

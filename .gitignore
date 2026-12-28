@@ -1,0 +1,81 @@
+# Environnements de développement locaux
+.idea/
+.vscode/
+*.iml
+local.properties
+.gradle/
+.kotlin/
+
+# Gradle / Android
+**/build/
+**/.cxx/
+**/.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+
+# CMake / Ninja hors des dossiers de build habituels
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/CTestTestfile.cmake
+**/build.ninja
+**/.ninja_deps
+**/.ninja_log
+**/compile_commands.json
+**/Testing/
+cmake-build-*/
+out/
+
+# Cargo
+**/target/
+
+# Python
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.coverage
+
+# Artefacts natifs et de build
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.spv
+
+# Secrets et signature (conserver les modèles sans secrets si nécessaires)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+key.properties
+
+# Contenu et données utilisateur ; les fixtures sont générées et synthétiques
+*.gb
+*.gbc
+*.gba
+*.nds
+*.n64
+*.z64
+*.v64
+*.sav
+*.srm
+
+# Fichiers temporaires de l'hôte
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

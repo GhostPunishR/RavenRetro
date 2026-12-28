@@ -60,7 +60,7 @@ Chaque dossier et sous-dossier possède un rôle exclusif. L'arborescence initia
 | native/input/ | Transmission des états de commandes normalisés au cœur |
 | rust/validation/ | Vérification des formats, tailles et entrées non fiables |
 | rust/persistence/ | Écriture atomique, intégrité, validation et encapsulation des sauvegardes |
-| sdk/ | Contrat public d'intégration, en-têtes propres à l'hôte et exemple synthétique minimal, à créer en phase 2 |
+| sdk/ | Contrat public d'intégration, en-têtes propres à l'hôte et exemple synthétique minimal, à implémenter en phase 2 |
 | tests/toolchain/ | Preuves de compilation, édition de liens et exécution interlangage |
 | tests/integration/ | Scénarios de bout en bout et contrats entre modules |
 | tests/native/ | Tests transversaux C++, Rust, ABI et JNI |

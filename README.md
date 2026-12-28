@@ -13,7 +13,7 @@
 [![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?logo=vulkan&logoColor=white)](native/graphics/)
 [![Licence AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-663399?logo=gnu&logoColor=white)](LICENSE)
 
-**[Publications](https://github.com/GhostPunishR/RavenRetro/releases) · [Documentation](docs/) · [Signaler un problème](https://github.com/GhostPunishR/RavenRetro/issues)**
+**[Publications](https://github.com/GhostPunishR/RavenRetro/releases) · [Roadmap](ROADMAP.md) · [Documentation](docs/) · [Contribuer](CONTRIBUTING.md) · [Signaler un problème](https://github.com/GhostPunishR/RavenRetro/issues)**
 
 </div>
 
@@ -77,7 +77,7 @@ Le frontend ne réimplémente pas les cœurs et ne dépend pas de leurs détails
 | [tools/](tools/) | Outils de développement et de validation |
 | [gradle/](gradle/) | Configuration de compilation Android |
 | [docs/](docs/) | Documentation, décisions et preuves techniques |
-| [.github/workflows/](.github/workflows/) | Intégration continue |
+| [.github/](.github/) | Intégration continue et modèles de contribution |
 
 ## Publications et installation
 

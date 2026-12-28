@@ -95,7 +95,7 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 
 **Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur.
 
-**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/ (à créer à cette phase), tests/native/, tests/integration/, docs/.
+**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/ (marqueur initial ; SDK à implémenter à cette phase), tests/native/, tests/integration/, docs/.
 
 ## 6. Phase 3 - Première session réelle
 
