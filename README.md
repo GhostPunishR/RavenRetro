@@ -11,6 +11,7 @@
 [![C++26](https://img.shields.io/badge/C%2B%2B26-H%C3%B4te%20natif-00599C?logo=cplusplus&logoColor=white)](native/)
 [![Rust](https://img.shields.io/badge/Rust-S%C3%A9curit%C3%A9%20des%20donn%C3%A9es-000000?logo=rust&logoColor=white)](rust/)
 [![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?logo=vulkan&logoColor=white)](native/graphics/)
+[![Licence AGPL-3.0-or-later](https://img.shields.io/badge/Licence-AGPL--3.0--or--later-663399?logo=gnu&logoColor=white)](LICENSE)
 
 **[Publications](https://github.com/GhostPunishR/RavenRetro/releases) · [Documentation](docs/) · [Signaler un problème](https://github.com/GhostPunishR/RavenRetro/issues)**
 
@@ -94,6 +95,8 @@ Les contributions respectent les règles du projet dans [AGENTS.md](AGENTS.md) :
 ## Sécurité, confidentialité et droits
 
 RavenRetro ne fournit ni jeux, ni ROMs commerciales, ni BIOS ou firmware propriétaire. Il ne contient pas de bibliothèque ou de catalogue de jeux intégré et n'assure pas le téléchargement de jeux. L'utilisateur sélectionne ses propres fichiers.
+
+Le code original de RavenRetro est distribué sous [GNU Affero General Public License version 3 ou toute version ultérieure](LICENSE) (SPDX : `AGPL-3.0-or-later`).
 
 RavenRetro est indépendant des fabricants de consoles et n'est affilié à aucun d'entre eux. Les marques et contenus tiers appartiennent à leurs titulaires respectifs. Les conditions de licence et les attributions applicables aux composants doivent être respectées lors de toute intégration ou distribution.
 
