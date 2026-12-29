@@ -83,7 +83,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 **Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
 
-**PARTIAL**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. Le [contrôle JNI en version Debug](docs/session.md) utilise le nouvel hôte. L'essai sur téléphone reste ouvert.
+**PASS**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. L’[essai manuel sur Xiaomi](docs/session.md) confirme le cycle de vie du cœur synthétique dans l’APK 0.2.0-dev.1.
 
 ### Travaux
 
@@ -98,7 +98,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 - [x] Définir la coordination hôte/cœur, l'arrêt propre, les règles de threading et les points de synchronisation nécessaires ; préserver le temps émulé du cœur.
 - [x] Définir les buffers audio/vidéo et les entrées groupées, formats, métadonnées, propriété, stride, tailles, fréquence, durée de vie et concurrence. Minimiser les copies ; pas d'appel FFI par instruction ou pixel.
 - [x] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
-- [ ] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
+- [x] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
 
 **Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur. La capacité facultative de lecture mémoire et d'observation de session est vérifiée avec le cœur synthétique ; un cœur qui ne l'expose pas reste intégrable.
 
@@ -298,4 +298,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**La priorité est de valider le nouvel hôte de phase 2 sur Android, y compris les interruptions et la perte de surface.**
+**La priorité est de préparer la première session réelle sur Android en phase 3, en vérifiant le contrat et les conditions de distribution de RavenCore GBC.**

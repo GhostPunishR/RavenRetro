@@ -39,6 +39,6 @@ Le [scénario](../tests/integration/gbc_test.cpp) génère en mémoire un progra
 | Format vidéo et fréquence nominale annoncée | 160 x 144 à 59,7275 Hz |
 | Sortie audio | 65 834 valeurs PCM16 stéréo à 32 768 Hz |
 
-Ces contrôles ne mesurent ni la vitesse réelle ni la qualité sonore. Les deux exécutables de test sont compilés et liés pour Android arm64-v8a API 27. Leur exécution sur téléphone et le cycle JNI avec perte de surface restent à valider. L'[APK Debug de phase 2](session.md) teste le cycle JNI avec le fournisseur synthétique uniquement.
+Ces contrôles ne mesurent ni la vitesse réelle ni la qualité sonore. Les deux exécutables de test sont compilés et liés pour Android arm64-v8a API 27. Leur exécution sur téléphone reste à vérifier. L’[essai manuel de l’APK Debug de phase 2](session.md) a validé le cycle JNI avec le fournisseur synthétique, notamment lors de la rotation et du passage en arrière-plan.
 
 RavenCore est limité à cet essai local. Avant toute redistribution, examiner la [licence AGPL-3.0-only](https://github.com/GhostPunishR/RavenCore/blob/48cfb55eedbce6b526abcabc5c5d5d7e13e96ca2/LICENSE) et les [notices](https://github.com/GhostPunishR/RavenCore/blob/48cfb55eedbce6b526abcabc5c5d5d7e13e96ca2/NOTICE.md), notamment les obligations relatives aux palettes et aux glyphes.
