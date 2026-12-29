@@ -5,6 +5,8 @@ internal object NativeBridge {
         System.loadLibrary("raven")
     }
 
+    // Une rotation peut relancer l’activité pendant la sonde audio précédente.
+    @Synchronized
     external fun probe(): IntArray
 }
 

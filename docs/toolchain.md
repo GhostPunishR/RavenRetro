@@ -29,6 +29,8 @@ tools/check-host.sh
 
 Le contrôle des sources signale des motifs courants de secrets sans afficher les valeurs. Il ne garantit pas leur absence. CMake génère et valide le shader de test pour Vulkan 1.0 pendant la compilation native. Aucun rendu n'est demandé. Le mode expérimental `-std=c++2c` et la valeur de `__cplusplus` sont contrôlés, sans garantie de prise en charge complète de C++26. Le test hôte C++20 couvre uniquement l'ABI, y compris les refus de taille, version, rappel et réponse.
 
+La tâche `:app:testDebugUnitTest` construit aussi une bibliothèque Linux x86-64 dans `app/build/test-jni/` avec le Clang du NDK et les en-têtes JNI du JDK. Le test Kotlin `NativeBridgeTest` charge cette bibliothèque avec les contrôles JNI de la JVM activés. Il exécute le point d'entrée natif, la validation Rust et le rappel C++. Seules les fonctions Vulkan et AAudio sont remplacées dans ce test. Elles renvoient deux erreurs distinctes pour détecter une inversion de résultats. Ces remplacements sont absents de la bibliothèque Android.
+
 Pour reproduire le contrôle des versions AndroidX sans modifier le contenu de l'APK de diagnostic, exécuter séparément la commande suivante. Le script d'initialisation ajoute les trois bibliothèques uniquement à cette invocation Gradle.
 
 ```sh
@@ -36,6 +38,12 @@ Pour reproduire le contrôle des versions AndroidX sans modifier le contenu de l
 ```
 
 ## Sur appareil de test ARM64
+
+### Depuis le téléphone
+
+À partir de la version 0.0.0-dev.2, ouvrir l'APK de diagnostic sur un appareil ARM64 physique. Attendre la fin des vérifications et toucher **Copier le rapport**. Le rapport contient la version de RavenRetro, le fabricant, le modèle, la version Android, le niveau API, l'ABI principale et les résultats affichés. L'application copie le texte uniquement sur demande, sans envoi réseau ni collecte de numéro de série. Conserver les erreurs éventuelles. La sortie audio est silencieuse.
+
+### Avec ADB sous Linux
 
 Utiliser un téléphone physique de test avec le débogage USB autorisé. Si plusieurs appareils sont connectés, définir ANDROID_SERIAL pour désigner la cible. La commande installe ou met à jour l'APK de développement, arrête l'instance précédente et lance les sondes. Utiliser uniquement un APK de confiance.
 
@@ -59,3 +67,9 @@ Vérifier sur l'écran les trois résultats de cette exécution. Consigner le mo
 ## GitHub Actions
 
 Le [workflow Android ARM64 du commit 4341ffe](https://github.com/GhostPunishR/RavenRetro/actions/runs/52494721610) a réussi sur Ubuntu 24.04. Il a vérifié les sources, le wrapper, les tests hôtes, le format C++, l'assemblage debug, les tests Kotlin et Android Lint. Le dépôt utilise le format Git SHA-256. Conserver une version de checkout compatible avec les identifiants de commit à 64 chiffres hexadécimaux.
+
+## Vérification locale de 0.0.0-dev.2
+
+Les trois tests JVM, dont NativeBridgeTest, les deux tests Rust et le test hôte C++ ont réussi. Lint a signalé six avertissements et aucune erreur. L'APK de débogage a passé apksigner et zipalign avec alignement 16 Kio. La bibliothèque ARM64 embarquée a la même empreinte que celle du premier APK. L'écran, le presse-papiers et les sondes restent à essayer sur téléphone.
+
+SHA-256 de cet APK local uniquement : `6a4b05c21a6f796eba999ed109707d879a1000a11fb85efef818edfa293153f4`.

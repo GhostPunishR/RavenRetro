@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name" translatable="false">RavenRetro</string>
-    <string name="checking">RavenRetro\nVérifications en cours…</string>
+    <string name="probe_title">Diagnostic ARM64</string>
+    <string name="device_info">%1$s %2$s\nAndroid %3$s (API %4$d) · %5$s</string>
+    <string name="checking">Vérifications en cours…</string>
     <string name="jni_error">Échec du chargement JNI</string>
+    <string name="copy_report">Copier le rapport</string>
+    <string name="copied">Rapport copié</string>
 </resources>
