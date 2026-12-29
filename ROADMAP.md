@@ -83,26 +83,26 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 **Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
 
-Le [premier examen de RavenHybride](docs/integration.md) identifie les limites de l'interface disponible. La validation du contrat reste ouverte.
+**PARTIAL**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. La validation Android du nouvel hôte reste ouverte.
 
 ### Travaux
 
-- [ ] Examiner la documentation et les en-têtes publics versionnés de l'ABI C des cœurs à intégrer. Identifier types, version, symboles, capacités, initialisation, exécution, arrêt, entrées et sorties, propriétés mémoire et erreurs réellement exposées.
-- [ ] Définir une stratégie d'intégration reproductible des artefacts versionnés (sources ou bibliothèques selon le contrat), avec compatibilité ABI, traçabilité, intégrité et vérification des licences. Ne pas intégrer une bibliothèque native téléchargée arbitrairement à l'exécution.
-- [ ] Définir et publier le contrat d'intégration RavenRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
-- [ ] Prévoir et documenter dans le contrat public une capacité facultative de succès, indépendante de tout fournisseur : identifiant matériel du système, identification du contenu, régions de mémoire accessibles en lecture seule, tailles et sémantique d'adresses, observation cohérente à la trame et événements de session. Tester avec le cœur synthétique le contrat de lecture, les limites et l'absence de capacité. Aucun fournisseur réseau n'est implémenté par anticipation.
-- [ ] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de RavenHybride ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
-- [ ] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans RavenHybride, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
-- [ ] Créer un registre natif des cœurs intégrés et des capacités réellement disponibles. Une extension de fichier ne suffit jamais à valider un contenu ou choisir irrévocablement un cœur.
-- [ ] Implémenter une machine d'états de session explicite : inactive, chargement, prête, en cours, pause, fermeture, erreur. Vérifier transitions, annulation et libération après erreur partielle.
-- [ ] Définir la coordination hôte/cœur, l'arrêt propre, les règles de threading et les points de synchronisation nécessaires ; préserver le temps émulé du cœur.
-- [ ] Définir les buffers audio/vidéo et les entrées groupées, formats, métadonnées, propriété, stride, tailles, fréquence, durée de vie et concurrence. Minimiser les copies ; pas d'appel FFI par instruction ou pixel.
-- [ ] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
+- [x] Examiner la documentation et les en-têtes publics versionnés de l'ABI C des cœurs à intégrer. Identifier types, version, symboles, capacités, initialisation, exécution, arrêt, entrées et sorties, propriétés mémoire et erreurs réellement exposées.
+- [x] Définir une stratégie d'intégration reproductible des artefacts versionnés (sources ou bibliothèques selon le contrat), avec compatibilité ABI, traçabilité, intégrité et vérification des licences. Ne pas intégrer une bibliothèque native téléchargée arbitrairement à l'exécution.
+- [x] Définir et publier le contrat d'intégration RavenRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
+- [x] Prévoir et documenter dans le contrat public une capacité facultative de succès, indépendante de tout fournisseur : identifiant matériel du système, identification du contenu, régions de mémoire accessibles en lecture seule, tailles et sémantique d'adresses, observation cohérente à la trame et événements de session. Tester avec le cœur synthétique le contrat de lecture, les limites et l'absence de capacité. Aucun fournisseur réseau n'est implémenté par anticipation.
+- [x] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de RavenHybride ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
+- [x] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans RavenHybride, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
+- [x] Créer un registre natif des cœurs intégrés et des capacités réellement disponibles. Une extension de fichier ne suffit jamais à valider un contenu ou choisir irrévocablement un cœur.
+- [x] Implémenter une machine d'états de session explicite : inactive, chargement, prête, en cours, pause, fermeture, erreur. Vérifier transitions, annulation et libération après erreur partielle.
+- [x] Définir la coordination hôte/cœur, l'arrêt propre, les règles de threading et les points de synchronisation nécessaires ; préserver le temps émulé du cœur.
+- [x] Définir les buffers audio/vidéo et les entrées groupées, formats, métadonnées, propriété, stride, tailles, fréquence, durée de vie et concurrence. Minimiser les copies ; pas d'appel FFI par instruction ou pixel.
+- [x] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
 - [ ] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
 
 **Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur. La capacité facultative de lecture mémoire et d'observation de session est vérifiée avec le cœur synthétique ; un cœur qui ne l'expose pas reste intégrable.
 
-**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/ (marqueur initial ; SDK à implémenter à cette phase), tests/native/, tests/integration/, docs/.
+**Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/, tests/native/, tests/integration/, docs/.
 
 ## 6. Phase 3 - Première session réelle
 
@@ -298,4 +298,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**La priorité est de définir et tester l'intégration d'un cœur synthétique indépendant en phase 2.**
+**La priorité est de valider le nouvel hôte de phase 2 sur Android, y compris les interruptions et la perte de surface.**

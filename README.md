@@ -25,6 +25,8 @@
 
 L'application est conçue comme un frontend universel. Le projet **[RavenHybride](https://github.com/GhostPunishR/RavenHybride)** en est le premier fournisseur de cœurs, mais n'est pas une dépendance obligatoire. Les développeurs tiers doivent pouvoir intégrer leurs propres cœurs via un contrat public, documenté et versionné, sous réserve de compatibilité technique et de licence. Chaque cœur reste responsable de son modèle matériel et de son exécution. RavenRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
 
+Le [SDK en préversion](sdk/README.md) permet de tester un cœur indépendant. Le [test Game Boy Color avec RavenCore](docs/integration.md) fonctionne sur Linux. L'APK Android reste limité à la scène de contrôle.
+
 ## Expérience et principes
 
 | Domaine | Orientation du projet |

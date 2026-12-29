@@ -44,7 +44,7 @@ La documentation de la toolchain et les commandes de compilation se trouvent dan
 
 RavenRetro est indépendant de RavenHybride. Une intégration externe exige un cœur autorisé, ses sources ou artefacts versionnés, la documentation de son ABI C, ses capacités réelles et une licence compatible.
 
-Le contrat public, le SDK et les tests de conformité seront établis pendant la phase 2 de [ROADMAP.md](ROADMAP.md). Le dossier [sdk/](sdk/) réserve leur emplacement ; il ne signifie pas que le SDK est disponible. Ne pas inventer d'API ou d'exemple compilable avant sa validation.
+Le [SDK en préversion](sdk/README.md) décrit le contrat C v1 et l'enregistrement d'un fournisseur. Exécuter `tools/check-sdk.sh` pour tester le cœur indépendant. Le [guide d'intégration](docs/integration.md) présente aussi le test facultatif avec RavenCore.
 
 Pour proposer un cœur, fournir son dépôt public ou sa provenance autorisée, sa version, sa licence, les exigences de compilation et les capacités vérifiées. Un adaptateur n'est nécessaire que si une incompatibilité ABI constatée le justifie. Ne pas intégrer une bibliothèque native arbitrairement téléchargée à l'exécution.
 
