@@ -23,7 +23,7 @@ add_custom_command(OUTPUT probe.spv
     DEPENDS graphics/shaders/probe.vert VERBATIM)
 
 add_library(raven SHARED jni/bridge.cpp jni/abi_probe.cpp audio/probe.cpp graphics/vulkan/probe.cpp
-    "${ARCHIVE}" probe.spv)
+    jni/synthetic.cpp graphics/presentation/landscape.cpp "${ARCHIVE}" probe.spv)
 target_compile_options(raven PRIVATE -std=c++2c -Wall -Wextra -Werror -fvisibility=hidden)
 target_link_options(raven PRIVATE -Wl,--exclude-libs,ALL)
-target_link_libraries(raven PRIVATE "${ARCHIVE}" aaudio vulkan log)
+target_link_libraries(raven PRIVATE "${ARCHIVE}" aaudio vulkan log android)

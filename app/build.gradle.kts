@@ -1,12 +1,16 @@
 plugins {
     alias(libs.plugins.android)
     alias(libs.plugins.kotlin)
+    alias(libs.plugins.composeCompiler)
 }
 
 android {
     namespace = "io.github.ghostpunishr.ravenretro"
     compileSdk = 36
-    buildFeatures { buildConfig = true }
+    buildFeatures {
+        buildConfig = true
+        compose = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -15,13 +19,18 @@ android {
     buildToolsVersion = "35.0.0"
     defaultConfig {
         applicationId = namespace
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 27
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.0.0-dev.2"
+        versionCode = 3
+        versionName = "0.1.0-dev.1"
         ndk { abiFilters += "arm64-v8a" }
     }
-    sourceSets["main"].java.srcDir("../android/bridge")
+    sourceSets["main"].java.srcDirs(
+        "../android/bridge", "../android/navigation", "../android/lifecycle",
+        "../android/design-system", "../android/preferences",
+        "../features/home", "../features/emulation", "../features/settings",
+    )
     externalNativeBuild {
         cmake {
             path = file("../native/CMakeLists.txt")
@@ -31,7 +40,19 @@ android {
 }
 
 dependencies {
+    implementation(libs.activity)
+    implementation(libs.compose.ui)
+    implementation(libs.material)
+    implementation(libs.adaptive)
+    implementation(libs.navigation)
+    implementation(libs.lifecycle.compose)
+    implementation(libs.lifecycle.vm)
+    implementation(libs.datastore)
+    implementation(libs.coroutines.android)
+    testImplementation(libs.coroutines.test)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.android.runner)
+    androidTestImplementation(libs.compose.test)
 }
 
 kotlin {

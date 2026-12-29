@@ -9,3 +9,7 @@ c++ -std=c++20 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=
     -Inative/jni tests/toolchain/abi_test.cpp native/jni/abi_probe.cpp \
     build/host/debug/libraven_validation.a -lpthread -ldl -o build/host/abi_test
 build/host/abi_test
+c++ -std=c++20 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all \
+    tests/toolchain/landscape_test.cpp native/graphics/presentation/landscape.cpp \
+    -o build/host/landscape_test
+build/host/landscape_test

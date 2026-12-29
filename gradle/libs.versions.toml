@@ -6,8 +6,21 @@ navigation3 = "1.0.0"
 adaptive = "1.2.0"
 
 [plugins]
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android = { id = "com.android.application", version.ref = "agp" }
 kotlin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 
 [libraries]
 junit = "junit:junit:4.13.2"
+activity = "androidx.activity:activity-compose:1.11.0"
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }
+material = "androidx.compose.material3:material3:1.4.0"
+adaptive = { module = "androidx.compose.material3.adaptive:adaptive", version.ref = "adaptive" }
+navigation = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
+lifecycle-compose = "androidx.lifecycle:lifecycle-runtime-compose:2.9.4"
+lifecycle-vm = "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4"
+datastore = "androidx.datastore:datastore-preferences:1.1.7"
+coroutines-android = "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+coroutines-test = "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"
+android-runner = "androidx.test:runner:1.7.0"
+compose-test = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose" }

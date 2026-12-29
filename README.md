@@ -91,7 +91,7 @@ Utilisez uniquement des jeux et fichiers que vous êtes autorisé à utiliser. E
 
 La chaîne de compilation cible Gradle Kotlin DSL, Android NDK, CMake/Ninja et Cargo. Python est réservé à l'outillage et aux vérifications.
 
-Les prérequis, versions de la toolchain et commandes de compilation sont documentés dans [la fiche de compilation](docs/toolchain.md) à mesure de leur validation. L'arborescence seule ne constitue pas une application compilable ni une publication.
+Consulter la [fiche de compilation](docs/toolchain.md) pour les prérequis et les commandes. Le [guide de la session de contrôle](docs/session.md) décrit le lancement du paysage synthétique, les tests de pause et de reprise et les limites de cette version de développement.
 
 Les contributions respectent les règles du projet dans [AGENTS.md](AGENTS.md) : responsabilité unique des modules, compatibilité ABI, tests de régression, sécurité et performances mesurées.
 

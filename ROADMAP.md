@@ -22,10 +22,10 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 
 ## 2. Vue d'ensemble des phases
 
-| Phase | Objectif | Condition déterminante | État initial |
+| Phase | Objectif | Condition déterminante | État |
 | --- | --- | --- | --- |
-| 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | [En cours](docs/toolchain.md) |
-| 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | À faire |
+| 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | [Validée sur Xiaomi](docs/toolchain.md#essai-arm64-sur-telephone) |
+| 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | [En cours](docs/session.md) |
 | 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | À faire |
 | 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | À faire |
 | 4 | Persistance, sauvegardes et reprise | Sauvegarde/restauration fiable, intégrité et erreurs vérifiées | À faire |
@@ -37,7 +37,7 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 | 9 | Distribution initiale Android | APK signé, sources correspondantes, documentation et CI vérifiées | À faire |
 | 10 | Évolution maîtrisée | Améliorations justifiées par les mesures et besoins réels | Conditionnelle |
 
-L'arborescence initiale, AGENTS.md, README.md et LICENSE ont été créés. Ils ne constituent pas une preuve de compilation, d'exécution ou de compatibilité. La phase 0 est le premier objectif technique.
+Le premier essai ARM64 a validé les fondations sur un Xiaomi 2312DRAABG sous Android 15. Les autres configurations restent à caractériser.
 
 Les phases sont séquentielles pour les dépendances structurantes. Les tests de sécurité, la documentation et les mesures utiles sont réalisés tout au long du développement, pas reportés à la fin. Les phases 4 à 8 peuvent comporter des incréments successifs une fois leurs prérequis fonctionnels établis. Ne jamais commencer une phase uniquement parce que la précédente est décrite.
 
@@ -51,8 +51,8 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 - [x] Choisir des versions stables compatibles de JDK, Gradle Wrapper, Android Gradle Plugin, Kotlin, Compose, Navigation 3, Material 3 Adaptive, Android SDK/NDK, CMake, Ninja, Rust/Cargo et dépendances nécessaires ; enregistrer les versions exactes, la matrice et les sources officielles.
 - [x] Vérifier le niveau C++ réellement accepté par le compilateur Android et les bibliothèques standard ciblées. Adapter localement les constructions C++26 non supportées sans déclarer une compatibilité fictive.
 - [x] Établir la configuration Gradle racine, le catalogue de versions, les premiers modules compilables, les paramètres CMake et le workspace Cargo minimal ; retirer les .gitkeep des dossiers effectivement implémentés.
-- [ ] Compiler un APK de développement ARM64 minimal, charger une bibliothèque native C++ via JNI et vérifier un appel ABI C bidirectionnel C++/Rust avec tailles, offsets, types, durée de vie et valeurs d'erreur contrôlés.
-- [ ] Compiler un shader GLSL minimal en SPIR-V et vérifier qu'une initialisation Vulkan est possible sur l'appareil cible. Valider un flux Oboe/AAudio minimal sur matériel sans présumer de la latence.
+- [x] Compiler un APK de développement ARM64 minimal, charger une bibliothèque native C++ via JNI et vérifier un appel ABI C bidirectionnel C++/Rust avec tailles, offsets, types, durée de vie et valeurs d'erreur contrôlés.
+- [x] Compiler un shader GLSL minimal en SPIR-V et vérifier qu'une initialisation Vulkan est possible sur l'appareil cible. Valider un flux Oboe/AAudio minimal sur matériel sans présumer de la latence.
 - [x] Mettre en place les contrôles de format, lint, compilation, tests Kotlin, C++ et Rust, CI GitHub Actions et vérification de l'absence de secrets et de tirets longs. Aucun badge fictif ni test désactivé pour obtenir un résultat vert.
 - [x] Documenter les commandes exactes depuis un checkout propre, les dépendances, les checksums nécessaires, les configurations et les limites observées.
 
@@ -64,11 +64,13 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 
 **Objectif :** construire le squelette fonctionnel d'une application moderne sans simuler un support de consoles.
 
+Le [guide de la session synthétique](docs/session.md) distingue les vérifications hôtes des essais restant à exécuter sur téléphone. Les éléments d'interface et de cycle de vie déjà implémentés restent à confirmer sur matériel avant de cocher les cases correspondantes.
+
 ### Travaux
 
 - [ ] Créer le point d'entrée Compose et la composition des dépendances ; mettre en place Material 3 Adaptive, thèmes clair/sombre et navigation minimale entre accueil, émulation et paramètres.
-- [ ] Définir les états d'écran et les actions, flux unidirectionnel, StateFlow, coroutines structurées et traitement d'erreurs explicite ; découpler l'interface des modules natifs.
-- [ ] Implémenter le pont Kotlin/JNI vers les opérations effectivement disponibles : création, fermeture et observation de l'état de l'hôte synthétique. Définir erreurs, threading, durée de vie des références JVM et responsabilité des ressources.
+- [x] Définir les états d'écran et les actions, flux unidirectionnel, StateFlow, coroutines structurées et traitement d'erreurs explicite ; découpler l'interface des modules natifs.
+- [x] Implémenter le pont Kotlin/JNI vers les opérations effectivement disponibles : création, fermeture et observation de l'état de l'hôte synthétique. Définir erreurs, threading, durée de vie des références JVM et responsabilité des ressources.
 - [ ] Associer la session au cycle de vie Android sans recréer un cœur à chaque recomposition ; couvrir rotation, changement de configuration, arrière-plan, retour au premier plan et destruction.
 - [ ] Mettre en place une première surface native indépendante de Compose (sans moteur graphique de console) et un rendu synthétique de contrôle.
 - [ ] Vérifier navigation, accessibilité de base, cycle de vie et comportement des boutons sur différentes tailles d'écran.
@@ -294,4 +296,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**Priorité immédiate : phase 0, validation de la toolchain Android et des frontières Kotlin/JNI/C++/Rust sur ARM64.**
+**La priorité est de vérifier la session synthétique de la phase 1 sur Android réel.**

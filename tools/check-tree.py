@@ -18,7 +18,7 @@ files = subprocess.check_output(
 failed = False
 for name in files.decode().split("\0"):
     path = Path(name)
-    if not path.is_file() or path.suffix == ".jar":
+    if not path.is_file() or path.suffix in {".jar", ".png"}:
         continue
     content = path.read_text(encoding="utf-8")
     for label, pattern in patterns.items():

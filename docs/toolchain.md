@@ -1,6 +1,6 @@
 # Compilation et sondes Android
 
-La phase 0 reste ouverte jusqu'à la validation des trois sondes sur un appareil ARM64 réel. Cette application de diagnostic ne lance aucun cœur. Le nom de package est `io.github.ghostpunishr.ravenretro`. Le module `:app` assemble le pont Kotlin, la bibliothèque JNI `raven` et la crate privée `raven-validation`. La cible unique est `arm64-v8a`. Le minimum API 27 permet d'utiliser AAudio directement avec les correctifs d'Android 8.1. Il reste à tester sur matériel. Compilation et cible API 36.
+La phase 0 est validée pour la configuration ARM64 décrite ci-dessous. Cette application de diagnostic ne lance aucun cœur. Le nom de package est `io.github.ghostpunishr.ravenretro`. Le module `:app` assemble le pont Kotlin, la bibliothèque JNI `raven` et la crate privée `raven-validation`. La cible unique est `arm64-v8a`. Le minimum API 27 permet d'utiliser AAudio directement avec les correctifs d'Android 8.1. Il reste à tester sur matériel. Compilation et cible API 36.
 
 ## Matrice Linux x86-64
 
@@ -14,7 +14,7 @@ La phase 0 reste ouverte jusqu'à la validation des trois sondes sur un appareil
 | CMake et Ninja du SDK | 3.22.1 et 1.10.2 |
 | [Rust et Cargo](https://releases.rs/docs/1.88.0/) | 1.88.0, édition 2024, cible aarch64-linux-android, verrou rust/Cargo.lock |
 
-Le catalogue réserve [Compose UI](https://developer.android.com/jetpack/androidx/releases/compose-ui) 1.9.5, [Navigation 3](https://developer.android.com/jetpack/androidx/releases/navigation3) 1.0.0 et [Material 3 Adaptive](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive) 1.2.0. Les trois dépendances ont été résolues ensemble aux versions indiquées et ont passé le contrôle des métadonnées AAR. Leur intégration dans une interface reste à tester. La sonde utilise une activité Android sans dépendance d'interface additionnelle.
+Le catalogue réserve [Compose UI](https://developer.android.com/jetpack/androidx/releases/compose-ui) 1.9.5, [Navigation 3](https://developer.android.com/jetpack/androidx/releases/navigation3) 1.0.0 et [Material 3 Adaptive](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive) 1.2.0. Les trois dépendances ont été résolues ensemble aux versions indiquées et ont passé le contrôle des métadonnées AAR. Leur intégration dans une interface reste à tester. Depuis la phase 1, les bibliothèques d'interface sont intégrées dans le module app.
 
 ## Depuis un checkout propre
 
@@ -31,17 +31,17 @@ Le contrôle des sources signale des motifs courants de secrets sans afficher le
 
 La tâche `:app:testDebugUnitTest` construit aussi une bibliothèque Linux x86-64 dans `app/build/test-jni/` avec le Clang du NDK et les en-têtes JNI du JDK. Le test Kotlin `NativeBridgeTest` charge cette bibliothèque avec les contrôles JNI de la JVM activés. Il exécute le point d'entrée natif, la validation Rust et le rappel C++. Seules les fonctions Vulkan et AAudio sont remplacées dans ce test. Elles renvoient deux erreurs distinctes pour détecter une inversion de résultats. Ces remplacements sont absents de la bibliothèque Android.
 
-Pour reproduire le contrôle des versions AndroidX sans modifier le contenu de l'APK de diagnostic, exécuter séparément la commande suivante. Le script d'initialisation ajoute les trois bibliothèques uniquement à cette invocation Gradle.
+Les dépendances AndroidX sont désormais déclarées directement dans le catalogue et le module app. Contrôler leur résolution avec la commande suivante.
 
 ```sh
-./gradlew -I tools/check-androidx.gradle :app:checkDebugAarMetadata :app:dependencies --configuration debugRuntimeClasspath
+./gradlew :app:checkDebugAarMetadata :app:dependencies --configuration debugRuntimeClasspath
 ```
 
 ## Sur appareil de test ARM64
 
 ### Depuis le téléphone
 
-À partir de la version 0.0.0-dev.2, ouvrir l'APK de diagnostic sur un appareil ARM64 physique. Attendre la fin des vérifications et toucher **Copier le rapport**. Le rapport contient la version de RavenRetro, le fabricant, le modèle, la version Android, le niveau API, l'ABI principale et les résultats affichés. L'application copie le texte uniquement sur demande, sans envoi réseau ni collecte de numéro de série. Conserver les erreurs éventuelles. La sortie audio est silencieuse.
+Ouvrir RavenRetro sur un appareil ARM64 physique puis choisir **Diagnostic**. La version 0.0.0-dev.2 affiche directement les sondes. Attendre la fin des vérifications et toucher **Copier le rapport**. Le rapport contient la version de RavenRetro, le fabricant, le modèle, la version Android, le niveau API, l'ABI principale et les résultats affichés. L'application copie le texte uniquement sur demande, sans envoi réseau ni collecte de numéro de série. Conserver les erreurs éventuelles. La sortie audio est silencieuse.
 
 ### Avec ADB sous Linux
 
@@ -62,7 +62,7 @@ Vérifier sur l'écran les trois résultats de cette exécution. Consigner le mo
 - Wrapper Gradle 8.13 avec cache local, assemblage debug et deux tests Kotlin réussis. Android Lint a relevé zéro erreur et six avertissements (versions plus récentes, ChromeOS x86-64, règles de sauvegarde et icône).
 - Bibliothèque ARM64 compilée avec Clang 19, symbole JNI présent, shader compilé et validé par spirv-val. Signature de débogage contrôlée avec apksigner, alignement ZIP et segments ELF de 16 Kio vérifiés.
 - SHA-256 de l'APK de cet essai uniquement, variable avec la clé de débogage locale et le build : `d4184da40ef7f3337484f2720cc6429e5d0d97a59104b3ee41e6903f9d24a6b6`.
-- Aucun appareil connecté selon adb. Exécution de la chaîne JNI, Vulkan et AAudio sur matériel à confirmer.
+- Aucun appareil connecté selon adb. Le premier essai physique est documenté séparément.
 
 ## GitHub Actions
 
@@ -70,6 +70,23 @@ Le [workflow Android ARM64 du commit 4341ffe](https://github.com/GhostPunishR/Ra
 
 ## Vérification locale de 0.0.0-dev.2
 
-Les trois tests JVM, dont NativeBridgeTest, les deux tests Rust et le test hôte C++ ont réussi. Lint a signalé six avertissements et aucune erreur. L'APK de débogage a passé apksigner et zipalign avec alignement 16 Kio. La bibliothèque ARM64 embarquée a la même empreinte que celle du premier APK. L'écran, le presse-papiers et les sondes restent à essayer sur téléphone.
+Les trois tests JVM, dont NativeBridgeTest, les deux tests Rust et le test hôte C++ ont réussi. Lint a signalé six avertissements et aucune erreur. L'APK de débogage a passé apksigner et zipalign avec alignement 16 Kio. La bibliothèque ARM64 embarquée a la même empreinte que celle du premier APK. Les contrôles locaux ne couvrent pas les interactions physiques.
 
 SHA-256 de cet APK local uniquement : `6a4b05c21a6f796eba999ed109707d879a1000a11fb85efef818edfa293153f4`.
+
+<a id="essai-arm64-sur-telephone"></a>
+
+## Essai ARM64 sur téléphone
+
+**PASS pour la phase 0.** Rapport transmis par le propriétaire après installation de la version de développement issue du [commit ab6ed00](https://github.com/GhostPunishR/RavenRetro/commit/ab6ed00c60faeed2c9205ecbb3aded3bd2f651e35aff74767628b2ae5e73e15d). La [CI correspondante](https://github.com/GhostPunishR/RavenRetro/actions/runs/52496585936) a réussi.
+
+```text
+RavenRetro 0.0.0-dev.2
+Xiaomi 2312DRAABG
+Android 15 (API 35) · arm64-v8a
+JNI / C++ / Rust OK
+Vulkan OK
+AAudio OK
+```
+
+Cette observation confirme le trajet JNI et le rappel Rust, la création du périphérique Vulkan et la progression d'un flux silencieux sur ce téléphone. Elle ne mesure pas la latence et ne couvre ni les autres appareils ni la nouvelle surface de la phase 1.
