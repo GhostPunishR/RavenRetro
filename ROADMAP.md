@@ -25,8 +25,8 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 | Phase | Objectif | Condition déterminante | État |
 | --- | --- | --- | --- |
 | 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | [Validée sur Xiaomi](docs/toolchain.md#essai-arm64-sur-telephone) |
-| 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | [En cours](docs/session.md) |
-| 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | À faire |
+| 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | [Validée sur Xiaomi](docs/session.md) |
+| 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | [En cours](docs/integration.md) |
 | 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | À faire |
 | 4 | Persistance, sauvegardes et reprise | Sauvegarde/restauration fiable, intégrité et erreurs vérifiées | À faire |
 | 5 | Expérience Android complète | Navigation, contrôles, paramètres, skins et diagnostics cohérents | À faire |
@@ -64,15 +64,15 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 
 **Objectif :** construire le squelette fonctionnel d'une application moderne sans simuler un support de consoles.
 
-Le [guide de la session synthétique](docs/session.md) distingue les vérifications hôtes des essais restant à exécuter sur téléphone. Les éléments d'interface et de cycle de vie déjà implémentés restent à confirmer sur matériel avant de cocher les cases correspondantes.
+Le [guide de la session synthétique](docs/session.md) consigne les vérifications hôtes et le retour sur Xiaomi. Les contrôles d'accessibilité et les autres tailles d'écran restent ouverts.
 
 ### Travaux
 
-- [ ] Créer le point d'entrée Compose et la composition des dépendances ; mettre en place Material 3 Adaptive, thèmes clair/sombre et navigation minimale entre accueil, émulation et paramètres.
+- [x] Créer le point d'entrée Compose et la composition des dépendances ; mettre en place Material 3 Adaptive, thèmes clair/sombre et navigation minimale entre accueil, émulation et paramètres.
 - [x] Définir les états d'écran et les actions, flux unidirectionnel, StateFlow, coroutines structurées et traitement d'erreurs explicite ; découpler l'interface des modules natifs.
 - [x] Implémenter le pont Kotlin/JNI vers les opérations effectivement disponibles : création, fermeture et observation de l'état de l'hôte synthétique. Définir erreurs, threading, durée de vie des références JVM et responsabilité des ressources.
-- [ ] Associer la session au cycle de vie Android sans recréer un cœur à chaque recomposition ; couvrir rotation, changement de configuration, arrière-plan, retour au premier plan et destruction.
-- [ ] Mettre en place une première surface native indépendante de Compose (sans moteur graphique de console) et un rendu synthétique de contrôle.
+- [x] Associer la session au cycle de vie Android sans recréer un cœur à chaque recomposition ; couvrir rotation, changement de configuration, arrière-plan, retour au premier plan et destruction.
+- [x] Mettre en place une première surface native indépendante de Compose (sans moteur graphique de console) et un rendu synthétique de contrôle.
 - [ ] Vérifier navigation, accessibilité de base, cycle de vie et comportement des boutons sur différentes tailles d'écran.
 
 **Validation de sortie :** accueil fonctionnel et navigation entre écrans ; un hôte synthétique est créé, suspendu, repris puis libéré sans fuite ni crash, notamment lors de rotations et de passages en arrière-plan sur Android réel. Le thread principal reste disponible.
@@ -82,6 +82,8 @@ Le [guide de la session synthétique](docs/session.md) distingue les vérificati
 ## 5. Phase 2 - Hôte multicœur et contrat ABI C
 
 **Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
+
+Le [premier examen de RavenHybride](docs/integration.md) identifie les limites de l'interface disponible. La validation du contrat reste ouverte.
 
 ### Travaux
 
@@ -296,4 +298,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**La priorité est de vérifier la session synthétique de la phase 1 sur Android réel.**
+**La priorité est de définir et tester l'intégration d'un cœur synthétique indépendant en phase 2.**

@@ -1,6 +1,8 @@
 # Session de contrôle Android
 
-**Phase 1 en cours (PARTIAL).** La version 0.1.0-dev.1 permet de tester l'interface et le cycle de vie de l'hôte sans installer de cœur ni ouvrir de jeu. Le rapport du Xiaomi sous Android 15 concerne la version précédente et valide la phase 0 uniquement.
+**Phase 1 validée sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le fonctionnement des reflets, de la pause et de la reprise, de la rotation, du passage en arrière-plan, du retour à l'application, de la fermeture et du relancement de la session ainsi que du changement et de la conservation du thème. Cet essai manuel concerne la version 0.1.0-dev.1 du [commit 7c7ab89](https://github.com/GhostPunishR/RavenRetro/commit/7c7ab89d5ac5a6efd0f3e652598a029edfda64b5f97c9d73f40ffc05e415c8e9). La [CI du même commit](https://github.com/GhostPunishR/RavenRetro/actions/runs/52499431276) a réussi.
+
+La scène de contrôle ne nécessite aucun cœur ni jeu. Aucun crash n'a été signalé. La vérification avec TalkBack, les autres tailles d'écran, le profilage mémoire Android et l'exécution des tests instrumentés restent à documenter.
 
 ## Essai sur téléphone
 
@@ -40,8 +42,10 @@ Sur un appareil de test ARM64 dédié, déverrouillé et autorisé via ADB, la c
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-La validation de sortie nécessite encore les observations sur appareil physique, y compris le rendu réel, la stabilité après rotations et l'absence de fuite.
+Les deux tests instrumentés ont été compilés. Le retour sur téléphone provient de l'essai manuel.
 
 ## Résultats de développement
 
 La compilation ARM64 et les huit tests JVM de la session, de l'ABI et du diagnostic ont réussi sous Linux. Les tests de session vérifient le refus des identifiants périmés, la capacité du registre, la fermeture sur annulation, la reprise après erreur et le maintien de la pause manuelle. Les deux tests Rust et les contrôles C++ avec UBSan ont réussi. L'aperçu exporté avec le pas de ligne du test est identique à la première trame générée avec un tampon compact.
+
+Un essai local complémentaire sous Linux a exercé 10 000 cycles du registre C++ de contrôle avec AddressSanitizer, LeakSanitizer et UBSan. Chaque cycle a créé une session, alterné exécution, pause et reprise, remis l'emplacement à zéro et vérifié le rejet de l'ancien identifiant. Aucune anomalie signalée. Cette mesure porte uniquement sur le registre en mémoire, hors JVM, surface et ressources Android.
