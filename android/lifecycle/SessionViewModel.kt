@@ -16,6 +16,7 @@ internal data class SessionState(
     val running: Boolean = false,
     val manuallyPaused: Boolean = false,
     val error: String? = null,
+    val frame: Long = 0,
 )
 
 internal class SessionViewModel(
@@ -60,17 +61,24 @@ internal class SessionViewModel(
         actions.trySend(if (active) Action.RESUME else Action.SUSPEND)
     }
 
-    fun setSurface(surface: Surface?) {
-        setRenderer(surface?.let { output -> { id -> SyntheticHost.render(id, output) } })
+    // Les notifications de SurfaceView arrivent sur le fil principal. Une ancienne
+    // vue peut être détruite après l'installation de la nouvelle pendant la rotation.
+    private var surfaceOwner: Any? = null
+
+    fun setSurface(owner: Any, surface: Surface?) {
+        setRenderer(owner, surface?.let { output -> { id -> SyntheticHost.render(id, output) } })
     }
 
-    internal fun setRenderer(renderer: ((Long) -> Int)?) {
+    internal fun setRenderer(owner: Any = this, renderer: ((Long) -> Int)?) {
+        if (renderer == null && owner !== surfaceOwner) return
+        surfaceOwner = if (renderer == null) null else owner
         target = renderer
         if (!redrawQueued.getAndSet(true)) actions.trySend(Action.REDRAW)
     }
 
     override fun onCleared() {
         target = null
+        surfaceOwner = null
         actions.cancel()
     }
 
@@ -90,7 +98,8 @@ internal class SessionViewModel(
         }
         if (handle == 0L) return
 
-        val running = foreground && !paused
+        val render = target
+        val running = foreground && !paused && render != null
         if (running != current.value.running) {
             val result = SyntheticHost.setRunning(handle, running)
             if (result != 0) return finish("Transition impossible ($result)")
@@ -100,13 +109,14 @@ internal class SessionViewModel(
             return finish("État natif inattendu ($observed)")
         }
 
-        val render = target
+        val frame = SyntheticHost.frame(handle)
+        if (frame < 0) return finish("Trame indisponible")
         var error: String? = null
         if (foreground && render != null) {
             val result = render(handle)
             if (result != 0 && target === render) error = "Échec du rendu ($result)"
         }
-        current.value = SessionState(true, running, paused, error)
+        current.value = SessionState(true, running, paused, error, frame)
     }
 
     private fun finish(error: String? = null) {

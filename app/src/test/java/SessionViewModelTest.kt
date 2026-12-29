@@ -28,9 +28,9 @@ class SessionViewModelTest {
             assertTrue(vm.state.value.running)
 
             vm.setForeground(false)
-            vm.setSurface(null)
+            vm.setRenderer(renderer = null)
             runCurrent()
-            assertEquals(SessionState(active = true), vm.state.value)
+            assertEquals(SessionState(active = true, frame = 1), vm.state.value)
             vm.setRenderer { ids += it; 0 }
             vm.setForeground(true)
             runCurrent()
@@ -39,7 +39,7 @@ class SessionViewModelTest {
             vm.setForeground(false)
             vm.setForeground(true)
             runCurrent()
-            assertEquals(SessionState(active = true, manuallyPaused = true), vm.state.value)
+            assertEquals(SessionState(active = true, manuallyPaused = true, frame = 2), vm.state.value)
             assertEquals(0, SyntheticHost.state(ids.single()))
             vm.togglePause()
             runCurrent()
@@ -67,10 +67,24 @@ class SessionViewModelTest {
             runCurrent()
             assertTrue(id > 0)
             assertEquals("Échec du rendu (-3)", vm.state.value.error)
-            vm.setRenderer { vm.setSurface(null); -2 }
+            vm.setRenderer { vm.setRenderer(renderer = null); -2 }
             runCurrent()
             assertNull(vm.state.value.error)
+            assertEquals(0, SyntheticHost.state(id))
+            assertEquals(1L, vm.state.value.frame)
+            vm.setRenderer { 0 }
+            runCurrent()
             assertEquals(1, SyntheticHost.state(id))
+            assertEquals(2L, vm.state.value.frame)
+            val replacement = Any()
+            vm.setRenderer(replacement) { 0 }
+            vm.setSurface(vm, null)
+            runCurrent()
+            assertTrue(vm.state.value.running)
+            assertEquals(2L, vm.state.value.frame)
+            vm.setSurface(replacement, null)
+            runCurrent()
+            assertEquals(SessionState(active = true, frame = 2), vm.state.value)
         } finally {
             vm.viewModelScope.cancel()
             runCurrent()

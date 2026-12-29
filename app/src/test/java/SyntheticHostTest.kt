@@ -14,12 +14,14 @@ class SyntheticHostTest {
         assertTrue(id > 0)
         try {
             assertEquals(0, host.state(id))
-            repeat(3) {
+            assertEquals(0L, host.frame(id))
+            repeat(300) {
                 assertEquals(0, host.setRunning(id, true))
                 assertEquals(0, host.setRunning(id, true))
                 assertEquals(1, host.state(id))
                 assertEquals(0, host.setRunning(id, false))
                 assertEquals(0, host.state(id))
+                assertEquals(it + 1L, host.frame(id))
             }
         } finally {
             assertEquals(0, host.close(id))
@@ -28,6 +30,8 @@ class SyntheticHostTest {
         try {
             assertTrue(next > 0 && next != id)
             assertEquals(-1, host.state(id))
+            assertEquals(-1L, host.frame(id))
+            assertEquals(0L, host.frame(next))
             assertEquals(-1, host.setRunning(id, true))
             assertEquals(-1, host.close(id))
             assertEquals(0, host.state(next))

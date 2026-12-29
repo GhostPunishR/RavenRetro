@@ -2,15 +2,23 @@
 
 **Phase 1 validée sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le fonctionnement des reflets, de la pause et de la reprise, de la rotation, du passage en arrière-plan, du retour à l'application, de la fermeture et du relancement de la session ainsi que du changement et de la conservation du thème. Cet essai manuel concerne la version 0.1.0-dev.1 du [commit 7c7ab89](https://github.com/GhostPunishR/RavenRetro/commit/7c7ab89d5ac5a6efd0f3e652598a029edfda64b5f97c9d73f40ffc05e415c8e9). La [CI du même commit](https://github.com/GhostPunishR/RavenRetro/actions/runs/52499431276) a réussi.
 
-La scène de contrôle ne nécessite aucun cœur ni jeu. Aucun crash n'a été signalé. La vérification avec TalkBack, les autres tailles d'écran, le profilage mémoire Android et l'exécution des tests instrumentés restent à documenter.
+La scène de phase 1 ne nécessitait aucun cœur ni jeu. Aucun crash n'a été signalé. La vérification avec TalkBack, les autres tailles d'écran, le profilage mémoire Android et l'exécution des tests instrumentés restent à documenter.
+
+## Phase 2 - Contrôle de l’hôte en 0.2.0-dev.1
+
+La variante Debug lie le cœur C11 du [SDK](../sdk/README.md) et le sélectionne dans le registre. Le même hôte C++ est utilisé par le pont JNI de test Linux. La variante Release conserve la scène simple sans fournisseur de test. Aucun jeu ni BIOS n'est nécessaire. RavenCore reste réservé au [test séparé](integration.md).
+
+Chaque passage en exécution demande une seule trame au cœur. L'hôte contrôle le premier pixel, le nombre de valeurs audio et la signature en mémoire. Le numéro de trame lu par observation pilote les reflets et le compteur Compose. Le paysage est dessiné par RavenRetro, les quatre pixels du cœur servent au contrôle interne. Le silence produit est écarté. Le compteur ne mesure pas les images par seconde.
+
+La disparition de la cible suspend la session dès que la coroutine constate son absence. Un changement de taille sans suspension réaffiche la trame courante. Une notification de destruction appartenant à une vue remplacée est ignorée. La pause manuelle reste prioritaire.
 
 ## Essai sur téléphone
 
 1. Installer l'APK de développement ARM64 et ouvrir RavenRetro. Depuis **Paramètres**, choisir un thème, revenir à l'accueil et vérifier sa conservation après redémarrage. Le thème s'applique à l'interface Compose. Le diagnostic historique conserve son apparence sombre.
-2. Choisir **Lancer la session**. Vérifier que le paysage apparaît et que l'état indique **Session active**. La scène est fixe et silencieuse.
-3. Choisir **Pause**, tourner le téléphone et passer à une autre application. Au retour, vérifier la présence du paysage et de l'état **En pause**. Choisir **Reprendre** et observer les reflets du lac.
-4. Repasser en arrière-plan pendant que la session est active. Vérifier que la reprise est automatique au retour. Répéter en changeant d'orientation et de taille de fenêtre.
-5. Choisir **Terminer**, relancer la scène puis revenir par le geste système. Vérifier que la session peut être rouverte et que **Diagnostic** reste accessible depuis l'accueil.
+2. Choisir **Lancer la session**. Vérifier que le paysage apparaît et que l'état indique **Session active**. Le compteur doit afficher **Cœur de test · Trame 1**. La scène est fixe et silencieuse.
+3. Choisir **Pause**, tourner le téléphone et passer à une autre application. Au retour, vérifier la présence du paysage et de l'état **En pause**. Vérifier que le compteur reste à 1. Choisir **Reprendre** et vérifier le passage à 2 ainsi que le changement des reflets du lac.
+4. Repasser en arrière-plan pendant que la session est active. Vérifier que la reprise est automatique au retour et que le compteur progresse. Répéter en changeant d'orientation et de taille de fenêtre.
+5. Choisir **Terminer**, relancer la scène, vérifier le retour à 1 puis revenir par le geste système. Vérifier que la session peut être rouverte et que **Diagnostic** reste accessible depuis l'accueil.
 6. Avec TalkBack et une grande taille de police, vérifier les libellés, les commandes, les annonces d'état et le défilement. Consigner modèle, API, version, résultat et éventuelles anomalies sans donnée personnelle.
 
 ## Fonctionnement
@@ -44,8 +52,14 @@ Sur un appareil de test ARM64 dédié, déverrouillé et autorisé via ADB, la c
 
 Les deux tests instrumentés ont été compilés. Le retour sur téléphone provient de l'essai manuel.
 
-## Résultats de développement
+## Résultats de phase 1
 
 La compilation ARM64 et les huit tests JVM de la session, de l'ABI et du diagnostic ont réussi sous Linux. Les tests de session vérifient le refus des identifiants périmés, la capacité du registre, la fermeture sur annulation, la reprise après erreur et le maintien de la pause manuelle. Les deux tests Rust et les contrôles C++ avec UBSan ont réussi. L'aperçu exporté avec le pas de ligne du test est identique à la première trame générée avec un tampon compact.
 
 Un essai local complémentaire sous Linux a exercé 10 000 cycles du registre C++ de contrôle avec AddressSanitizer, LeakSanitizer et UBSan. Chaque cycle a créé une session, alterné exécution, pause et reprise, remis l'emplacement à zéro et vérifié le rejet de l'ancien identifiant. Aucune anomalie signalée. Cette mesure porte uniquement sur le registre en mémoire, hors JVM, surface et ressources Android.
+
+## Résultats de phase 2
+
+Sur Linux, les huit tests JVM passent avec -Xcheck:jni. Ils comprennent 300 reprises de la même session, la perte de cible simulée, la destruction tardive de l'ancienne vue et la fermeture sur annulation. La commande `tools/check-sdk.sh` exerce aussi 10 000 cycles du registre de développement avec ASan, LSan et UBSan.
+
+Les deux APK de développement ARM64 sont compilés et leurs signatures vérifiées. La bibliothèque native de Release a été construite avec `./gradlew :app:externalNativeBuildRelease`. Le symbole rr_example est présent uniquement dans la bibliothèque Debug avant suppression des symboles. Aucun appareil ADB connecté pour cette version. L'exécution instrumentée et l'essai manuel de la surface Android restent à réaliser.

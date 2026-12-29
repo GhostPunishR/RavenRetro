@@ -20,14 +20,23 @@ extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_Synthet
     auto* session = sessions.find(id);
     if (!session)
         return -1;
-    session->set_running(running == JNI_TRUE);
-    return 0;
+    try {
+        return session->set_running(running == JNI_TRUE) ? 0 : -4;
+    } catch (...) {
+        return -4;
+    }
 }
 
 extern "C" JNIEXPORT jint JNICALL
 Java_io_github_ghostpunishr_ravenretro_SyntheticHost_state(JNIEnv*, jobject, jlong id) noexcept {
     const auto* session = sessions.find(id);
-    return session ? static_cast<int>(session->running) : -1;
+    return session ? static_cast<int>(session->running()) : -1;
+}
+
+extern "C" JNIEXPORT jlong JNICALL
+Java_io_github_ghostpunishr_ravenretro_SyntheticHost_frame(JNIEnv*, jobject, jlong id) noexcept {
+    const auto* session = sessions.find(id);
+    return session ? static_cast<jlong>(session->frame) : -1;
 }
 
 extern "C" JNIEXPORT jint JNICALL
@@ -35,7 +44,7 @@ Java_io_github_ghostpunishr_ravenretro_SyntheticHost_close(JNIEnv*, jobject, jlo
     auto* session = sessions.find(id);
     if (!session)
         return -1;
-    *session = {};
+    session->close();
     return 0;
 }
 

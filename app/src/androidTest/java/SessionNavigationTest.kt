@@ -30,6 +30,7 @@ class SessionNavigationTest {
     fun manualPauseSurvivesRecreationAndBackground() {
         click("Lancer la session")
         awaitLabel("Session active")
+        awaitLabel("Cœur de test · Trame 1")
         click("Pause")
         awaitLabel("En pause")
         val scenario = app.activityRule.scenario
@@ -38,8 +39,10 @@ class SessionNavigationTest {
         scenario.moveToState(Lifecycle.State.CREATED)
         scenario.moveToState(Lifecycle.State.RESUMED)
         awaitLabel("En pause")
+        awaitLabel("Cœur de test · Trame 1")
         click("Reprendre")
         awaitLabel("Session active")
+        awaitLabel("Cœur de test · Trame 2")
         click("Terminer")
         awaitLabel("Lancer la session")
     }

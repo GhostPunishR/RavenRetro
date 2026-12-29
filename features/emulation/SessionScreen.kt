@@ -21,7 +21,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 internal fun SessionScreen(
     wide: Boolean,
     state: SessionState,
-    onSurface: (Surface?) -> Unit,
+    onSurface: (Any, Surface?) -> Unit,
     togglePause: () -> Unit,
     retry: () -> Unit,
     close: () -> Unit,
@@ -44,20 +44,21 @@ internal fun SessionScreen(
 }
 
 @Composable
-private fun NativeOutput(onSurface: (Surface?) -> Unit) {
+private fun NativeOutput(onSurface: (Any, Surface?) -> Unit) {
     AndroidView(
         modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9).background(Color.Black)
             .semantics { contentDescription = "Scène de test native, lac au coucher du soleil" },
         factory = { context ->
             SurfaceView(context).apply {
+                val owner = Any()
                 holder.addCallback(object : SurfaceHolder.Callback {
                     override fun surfaceCreated(holder: SurfaceHolder) = Unit
 
                     override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
-                        onSurface(holder.surface)
+                        onSurface(owner, holder.surface)
                     }
 
-                    override fun surfaceDestroyed(holder: SurfaceHolder) = onSurface(null)
+                    override fun surfaceDestroyed(holder: SurfaceHolder) = onSurface(owner, null)
                 })
             }
         },
@@ -78,6 +79,13 @@ private fun Controls(state: SessionState, toggle: () -> Unit, retry: () -> Unit,
             color = if (state.error == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             style = MaterialTheme.typography.titleLarge,
         )
+        if (BuildConfig.DEBUG && state.active) {
+            Text(
+                "Cœur de test · Trame ${state.frame}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+        }
         Text(
             "Scène fixe de contrôle. Les reflets changent à chaque reprise.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,

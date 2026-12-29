@@ -83,7 +83,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 **Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
 
-**PARTIAL**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. La validation Android du nouvel hôte reste ouverte.
+**PARTIAL**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. Le [contrôle JNI en version Debug](docs/session.md) utilise le nouvel hôte. L'essai sur téléphone reste ouvert.
 
 ### Travaux
 

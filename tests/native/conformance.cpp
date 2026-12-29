@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "session/core_session.h"
+#include "session/synthetic.h"
 #include <example.h>
 
 #include <array>
@@ -17,6 +18,21 @@ struct Buffers {
     std::array<int16_t, 1600> samples{};
     uint32_t count = 0;
 };
+
+void android_sessions() {
+    Sessions sessions;
+    for (unsigned i = 0; i < 10000; ++i) {
+        const auto id = sessions.create();
+        auto* session = sessions.find(id);
+        assert(session && !session->running() && session->frame == 0);
+        assert(session->set_running(true) && session->set_running(true));
+        assert(session->running() && session->frame == 1);
+        assert(session->set_running(false) && !session->running());
+        assert(session->set_running(true) && session->frame == 2);
+        session->close();
+        assert(!sessions.find(id));
+    }
+}
 
 void registration() {
     Registry registry;
@@ -166,6 +182,7 @@ void concurrent_close() {
 } // namespace
 
 int main() {
+    android_sessions();
     registration();
     lifecycle();
     failures();

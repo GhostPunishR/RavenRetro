@@ -16,6 +16,7 @@ function(rr_test name)
 endfunction()
 
 rr_test(conformance native/conformance.cpp)
+target_compile_definitions(conformance PRIVATE RR_SDK_TEST)
 option(RR_TEST_RAVENCORE "Tester le paquet local RavenCore épinglé" OFF)
 if(RR_TEST_RAVENCORE)
     find_package(RavenCore 0.19.0 EXACT CONFIG REQUIRED)

@@ -27,3 +27,12 @@ add_library(raven SHARED jni/bridge.cpp jni/abi_probe.cpp audio/probe.cpp graphi
 target_compile_options(raven PRIVATE -std=c++2c -Wall -Wextra -Werror -fvisibility=hidden)
 target_link_options(raven PRIVATE -Wl,--exclude-libs,ALL)
 target_link_libraries(raven PRIVATE "${ARCHIVE}" aaudio vulkan log android)
+
+# Le fournisseur de conformité reste réservé au diagnostic de développement.
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    enable_language(C)
+    add_subdirectory(../sdk/example sdk-example EXCLUDE_FROM_ALL)
+    target_link_libraries(raven PRIVATE rr_example)
+    target_include_directories(raven PRIVATE ../sdk/include ../sdk/example)
+    target_compile_definitions(raven PRIVATE RR_SDK_TEST)
+endif()

@@ -6,7 +6,10 @@ jdk=${2:?Chemin du JDK requis}
 output=${3:?Dossier de sortie requis}
 mkdir -p "$output"
 cargo build --manifest-path rust/Cargo.toml --locked --target-dir build/host
-"$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++" \
+bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+"$bin/clang" --target=x86_64-linux-gnu -std=c11 -fPIC -Wall -Wextra -Werror -Isdk/include \
+    -c sdk/example/example.c -o "$output/example.o"
+"$bin/clang++" -DRR_SDK_TEST -Isdk/include -Isdk/example "$output/example.o" \
     --target=x86_64-linux-gnu -std=c++2c -fPIC -shared -Wall -Wextra -Werror \
     -I"$jdk/include" -I"$jdk/include/linux" \
     native/jni/bridge.cpp native/jni/synthetic.cpp native/jni/abi_probe.cpp tests/toolchain/device_stubs.cpp \
