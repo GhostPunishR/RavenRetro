@@ -47,14 +47,14 @@ Les phases sont séquentielles pour les dépendances structurantes. Les tests de
 
 ### Travaux
 
-- [ ] Déterminer le nom de package Android, les identifiants de modules et de crates, le minSdk, le targetSdk et la première ABI à distribuer. Valider ces décisions au début, sans annoncer une compatibilité non testée.
-- [ ] Choisir des versions stables compatibles de JDK, Gradle Wrapper, Android Gradle Plugin, Kotlin, Compose, Navigation 3, Material 3 Adaptive, Android SDK/NDK, CMake, Ninja, Rust/Cargo et dépendances nécessaires ; enregistrer les versions exactes, la matrice et les sources officielles.
-- [ ] Vérifier le niveau C++ réellement accepté par le compilateur Android et les bibliothèques standard ciblées. Adapter localement les constructions C++26 non supportées sans déclarer une compatibilité fictive.
-- [ ] Établir la configuration Gradle racine, le catalogue de versions, les premiers modules compilables, les paramètres CMake et le workspace Cargo minimal ; retirer les .gitkeep des dossiers effectivement implémentés.
+- [x] Déterminer le nom de package Android, les identifiants de modules et de crates, le minSdk, le targetSdk et la première ABI à distribuer. Valider ces décisions au début, sans annoncer une compatibilité non testée.
+- [x] Choisir des versions stables compatibles de JDK, Gradle Wrapper, Android Gradle Plugin, Kotlin, Compose, Navigation 3, Material 3 Adaptive, Android SDK/NDK, CMake, Ninja, Rust/Cargo et dépendances nécessaires ; enregistrer les versions exactes, la matrice et les sources officielles.
+- [x] Vérifier le niveau C++ réellement accepté par le compilateur Android et les bibliothèques standard ciblées. Adapter localement les constructions C++26 non supportées sans déclarer une compatibilité fictive.
+- [x] Établir la configuration Gradle racine, le catalogue de versions, les premiers modules compilables, les paramètres CMake et le workspace Cargo minimal ; retirer les .gitkeep des dossiers effectivement implémentés.
 - [ ] Compiler un APK de développement ARM64 minimal, charger une bibliothèque native C++ via JNI et vérifier un appel ABI C bidirectionnel C++/Rust avec tailles, offsets, types, durée de vie et valeurs d'erreur contrôlés.
 - [ ] Compiler un shader GLSL minimal en SPIR-V et vérifier qu'une initialisation Vulkan est possible sur l'appareil cible. Valider un flux Oboe/AAudio minimal sur matériel sans présumer de la latence.
-- [ ] Mettre en place les contrôles de format, lint, compilation, tests Kotlin, C++ et Rust, CI GitHub Actions et vérification de l'absence de secrets et de tirets longs. Aucun badge fictif ni test désactivé pour obtenir un résultat vert.
-- [ ] Documenter les commandes exactes depuis un checkout propre, les dépendances, les checksums nécessaires, les configurations et les limites observées.
+- [x] Mettre en place les contrôles de format, lint, compilation, tests Kotlin, C++ et Rust, CI GitHub Actions et vérification de l'absence de secrets et de tirets longs. Aucun badge fictif ni test désactivé pour obtenir un résultat vert.
+- [x] Documenter les commandes exactes depuis un checkout propre, les dépendances, les checksums nécessaires, les configurations et les limites observées.
 
 **Validation de sortie :** build CI ARM64 reproductible et installation d'un APK de développement sur un appareil ARM64 réel. Les appels Kotlin/JNI/C++/Rust, le probe Vulkan et l'audio ont produit des résultats observables. Les tests hôtes disponibles passent. Les versions, commandes, traces et restrictions sont documentées. Une compilation croisée seule ne satisfait pas ce gate.
 
