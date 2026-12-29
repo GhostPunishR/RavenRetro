@@ -24,7 +24,7 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 
 | Phase | Objectif | Condition déterminante | État initial |
 | --- | --- | --- | --- |
-| 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | À faire |
+| 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | [En cours](docs/toolchain.md) |
 | 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | À faire |
 | 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | À faire |
 | 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | À faire |

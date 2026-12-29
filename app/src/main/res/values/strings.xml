@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">RavenRetro</string>
+    <string name="checking">RavenRetro\nVérifications en cours…</string>
+    <string name="jni_error">Échec du chargement JNI</string>
+</resources>
