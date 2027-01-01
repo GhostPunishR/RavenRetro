@@ -298,4 +298,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**La priorité est de préparer la première session réelle sur Android en phase 3, en vérifiant le contrat et les conditions de distribution de RavenCore GBC.**
+**La priorité est de préparer la première session réelle sur Android en phase 3, en évaluant d’abord le [SDK CGB de RavenHybride](docs/integration.md) et ses conditions de distribution.**
