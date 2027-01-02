@@ -82,7 +82,7 @@ Le frontend ne réimplémente pas les cœurs et ne dépend pas de leurs détails
 | [native/](native/) | Hôte des cœurs, JNI, rendu, audio, cadence et transmission des commandes |
 | [rust/](rust/) | Validation des données et persistance sécurisée |
 | [sdk/](sdk/) | Contrat public et intégration des cœurs externes |
-| [achievements/](achievements/) | Module autonome de succès via RetroAchievements |
+| [retroachievements/](retroachievements/) | Module autonome de succès RetroAchievements |
 | [tests/](tests/) | Vérifications de la toolchain, contrats et intégration |
 | [benchmarks/](benchmarks/) | Mesures reproductibles de performance |
 | [tools/](tools/) | Outils de développement et de validation |

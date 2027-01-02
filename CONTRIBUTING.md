@@ -52,9 +52,9 @@ Chaque cœur doit réussir les tests de conformité, l'intégration Android ARM6
 
 ## Contribuer aux succès universels
 
-Le module [achievements/](achievements/) utilise exclusivement RetroAchievements. Les contributions doivent respecter le contrat public des cœurs : capacité facultative de lecture mémoire bornée en lecture seule, identification du système et du contenu, observation cohérente de session. Déclarer explicitement si ces capacités ne sont pas présentes ; cela ne bloque pas une intégration d'émulation.
+Le module [retroachievements/](retroachievements/) utilise exclusivement RetroAchievements. Les contributions doivent respecter le contrat public des cœurs : capacité facultative de lecture mémoire bornée en lecture seule, identification du système et du contenu, observation cohérente de session. Déclarer explicitement si ces capacités ne sont pas présentes ; cela ne bloque pas une intégration d'émulation.
 
-Utiliser les sources officielles de RetroAchievements et leur bibliothèque rcheevos ; ne pas copier un autre émulateur, reproduire le protocole ni falsifier de succès. Les tests automatisés utilisent des fixtures synthétiques et des réponses isolées, jamais un compte réel. Ne pas fournir de jeton ou de fichier de jeu dans les rapports. Documenter séparément les résultats Casual et la reconnaissance Hardcore confirmée, selon [la roadmap](ROADMAP.md).
+Utiliser les sources officielles de RetroAchievements et leur bibliothèque rcheevos ; ne pas copier un autre émulateur, reproduire le protocole ni falsifier de succès. Les tests automatisés utilisent des fixtures synthétiques et des réponses isolées, jamais un compte réel. Ne pas fournir de jeton ou de fichier de jeu dans les rapports. Distinguer Casual (anciennement Softcore) et Hardcore ainsi que Connect API (via rc_client) et Web API (consultation facultative). Documenter séparément les résultats Casual et la reconnaissance Hardcore confirmée, selon [la roadmap](ROADMAP.md).
 
 ## Vérification et preuves
 

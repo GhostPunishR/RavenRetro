@@ -207,17 +207,18 @@ Pour chaque nouveau cœur :
 
 ## Phase 7 bis - Succès universels et RetroAchievements
 
-**Objectif :** intégrer un module de succès universel dans achievements/, utilisable par tout cœur compatible, avec RetroAchievements comme seul fournisseur. L'interface, l'observation de session et le contrat de capacités servent tous les cœurs admissibles. Aucun registre ou abstraction multi-fournisseurs n'est nécessaire.
+**Objectif :** intégrer un module de succès universel dans retroachievements/, utilisable par tout cœur compatible, avec RetroAchievements comme seul fournisseur. L'interface, l'observation de session et le contrat de capacités servent tous les cœurs admissibles. Aucun registre ou abstraction multi-fournisseurs n'est nécessaire.
 
 Ce chantier dépend des phases 2 à 4 et d'une première session réelle stable. Il peut avancer dès qu'un cœur compatible est disponible, sans attendre la totalité des cœurs de la phase 7. La conformité Hardcore et la disponibilité du service sont distinctes de la validation de l'émulation locale.
 
 ### Travaux
 
 - [ ] Vérifier les règles officielles, la licence MIT et la provenance de rcheevos. Verrouiller une version compatible et préserver ses notices. Employer rc_client et ses mécanismes de hachage, exécution et événements ; ne pas recopier le code d'un autre émulateur ni réimplémenter le protocole.
-- [ ] Construire le module optionnel achievements/ : interface Android et compte, session native et observation mémoire commune ; mapping, client, réseau et conformité propres à RetroAchievements dans achievements/retroachievements/. Le cœur reste indépendant du service.
+- [ ] Construire le module optionnel retroachievements/ : interface Android et compte dans android/, intégration de rcheevos dans native/rcheevos/, session, lecture mémoire, mapping et politiques des modes Casual (anciennement Softcore) et Hardcore dans native/, appels Connect/Web API et transport HTTPS dans api/. Le cœur reste indépendant du service.
 - [ ] Identifier le système et le contenu du jeu conformément au hachage officiel de RetroAchievements à partir des fichiers choisis par l'utilisateur. Ne transmettre ni ROM, BIOS ni sauvegarde à RetroAchievements. Gérer jeu inconnu, fichier invalide et système non pris en charge.
 - [ ] Adapter la lecture mémoire en lecture seule au contrat du SDK : plages, tailles, adresses, timing de trame, durée de vie et valeurs retournées. Évaluer les succès au bon point de la session indépendamment du taux de rafraîchissement de l'interface. Tester aussi le refus d'une capacité non exposée, sans modifier la mémoire émulée.
 - [ ] Implémenter les callbacks asynchrones HTTPS, l'identité client et sa version, le cycle de vie et les erreurs réseau selon rc_client. Gérer annulation, changement de session, indisponibilité, retry officiel et déconnexion sans bloquer la boucle d'émulation. Ne pas simuler de succès ni de réponses serveur.
+- [ ] Réserver la Web API officielle aux consultations facultatives de profil et de progression réellement nécessaires, distinctes de Connect API et du jeton de session. Prévoir une clé personnelle protégée, limitation des requêtes, cache approprié et aucune dépendance de l'émulation ou de l'évaluation des succès à cette API. Ne pas créer de catalogue de jeux.
 - [ ] Fournir une activation volontaire, connexion/déconnexion, gestion du jeton protégé via Android Keystore, confidentialité et suppression locale des identifiants lors de la déconnexion. Aucun compte obligatoire ni appel à RetroAchievements lorsque le service est désactivé.
 - [ ] Présenter les listes de succès et progression, notifications de déblocage, distinction détection/confirmation, mode Casual/Hardcore et classements lorsque supportés. Ne pas créer de bibliothèque de jeux, de catalogue global ou de téléchargement de contenus.
 - [ ] Valider d'abord en Casual avec scénarios synthétiques et réponses de test isolées. Les tests automatisés ne soumettent aucun résultat sur un compte réel. Réaliser les essais réels autorisés séparément avec un cœur et un contenu pris en charge.
@@ -228,9 +229,9 @@ Ce chantier dépend des phases 2 à 4 et d'une première session réelle stable.
 
 **Validation de sortie :** le module de succès peut être activé et désactivé sans perturber l'émulation ; un premier cœur compatible évalue correctement des succès d'un contenu pris en charge et les soumissions autorisées sont vérifiées par le service. Les modes et systèmes non validés restent indiqués comme indisponibles. Le mode Hardcore n'est annoncé qu'après respect des règles et reconnaissance confirmée. Un retard externe ne bloque pas une release d'émulation locale si la capacité non validée reste désactivée et documentée.
 
-**Dossiers :** achievements/android/, achievements/native/, achievements/retroachievements/, achievements/tests/, sdk/, tests/integration/, docs/.
+**Dossiers :** retroachievements/android/, retroachievements/native/, retroachievements/api/, retroachievements/tests/, sdk/, tests/integration/, docs/.
 
-**Références :** [rcheevos et rc_client](https://github.com/RetroAchievements/rcheevos/wiki/rc_client-integration), [licence MIT](https://github.com/RetroAchievements/rcheevos/blob/develop/LICENSE), [exigences de conformité Hardcore](https://docs.retroachievements.org/general/hardcore-compliance-requirements).
+**Références :** [Web API](https://api-docs.retroachievements.org/) et [glossaire officiel](https://docs.retroachievements.org/general/glossary), [rcheevos et rc_client](https://github.com/RetroAchievements/rcheevos/wiki/rc_client-integration), [licence MIT](https://github.com/RetroAchievements/rcheevos/blob/develop/LICENSE), [exigences de conformité Hardcore](https://docs.retroachievements.org/general/hardcore-compliance-requirements).
 
 ## 11. Phase 8 - Robustesse, sécurité et compatibilité Android
 
