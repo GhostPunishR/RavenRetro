@@ -10,12 +10,15 @@
 
 *Une application, des cœurs indépendants, une expérience unifiée.*
 
-[![Android](https://img.shields.io/badge/Plateforme-Android-3DDC84?style=plastic&logo=android&logoColor=white)](app/)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Interface-7F52FF?style=plastic&logo=kotlin&logoColor=white)](android/)
-[![C++26](https://img.shields.io/badge/C%2B%2B26-H%C3%B4te%20natif-00599C?style=plastic&logo=cplusplus&logoColor=white)](native/)
-[![Rust](https://img.shields.io/badge/Rust-S%C3%A9curit%C3%A9%20des%20donn%C3%A9es-000000?style=plastic&logo=rust&logoColor=white)](rust/)
-[![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?style=plastic&logo=vulkan&logoColor=white)](native/graphics/)
-[![Licence AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-663399?style=plastic&logo=gnu&logoColor=white)](LICENSE)
+![Android](https://img.shields.io/badge/Android-8.1%2B%20%7C%20ARM64-3DDC84?style=plastic&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?style=plastic&logo=kotlin&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-26-F34B7D?style=plastic&logo=cplusplus&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-1.88.0-DEA584?style=plastic&logo=rust&logoColor=white)
+
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-1.9.5-4285F4?style=plastic&logo=jetpackcompose&logoColor=white)
+![Vulkan](https://img.shields.io/badge/Vulkan-Rendu%20natif-AC162C?style=plastic&logo=vulkan&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-8.13-02303A?style=plastic&logo=gradle&logoColor=white)
+[![License AGPL v3 only](https://img.shields.io/badge/License-AGPL--3.0--only-663399?style=plastic&logo=gnu&logoColor=white)](LICENSE)
 
 **[Publications](https://github.com/CorvusSoftware/CorvusRetro/releases) · [Roadmap](ROADMAP.md) · [Documentation](docs/) · [Contribuer](CONTRIBUTING.md) · [Signaler un problème](https://github.com/CorvusSoftware/CorvusRetro/issues)**
 
