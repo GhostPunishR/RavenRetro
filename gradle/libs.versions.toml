@@ -11,6 +11,7 @@ android = { id = "com.android.application", version.ref = "agp" }
 kotlin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 
 [libraries]
+oboe = "com.google.oboe:oboe:1.11.2"
 junit = "junit:junit:4.13.2"
 activity = "androidx.activity:activity-compose:1.11.0"
 compose-ui = { module = "androidx.compose.ui:ui", version.ref = "compose" }

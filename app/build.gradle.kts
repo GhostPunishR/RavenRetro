@@ -4,12 +4,15 @@ plugins {
     alias(libs.plugins.composeCompiler)
 }
 
+val withHybride = providers.gradleProperty("withHybride").orElse("true").get().toBooleanStrict()
+
 android {
     namespace = "io.github.ghostpunishr.ravenretro"
     compileSdk = 36
     buildFeatures {
         buildConfig = true
         compose = true
+        prefab = withHybride
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -22,13 +25,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 27
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.2.0-dev.1"
+        versionCode = 5
+        versionName = "0.3.0-dev.1"
         ndk { abiFilters += "arm64-v8a" }
+        buildConfigField("boolean", "HAS_CGB", withHybride.toString())
+        externalNativeBuild.cmake.arguments += "-DRR_HYBRIDE=${if (withHybride) "ON" else "OFF"}"
+        if (withHybride) externalNativeBuild.cmake.arguments += "-DANDROID_STL=c++_shared"
     }
     sourceSets["main"].java.srcDirs(
         "../android/bridge", "../android/navigation", "../android/lifecycle",
         "../android/design-system", "../android/preferences",
+        "../android/input", "../android/storage",
         "../features/home", "../features/emulation", "../features/settings",
     )
     externalNativeBuild {
@@ -41,6 +48,7 @@ android {
 
 dependencies {
     implementation(libs.activity)
+    if (withHybride) implementation(libs.oboe)
     implementation(libs.compose.ui)
     implementation(libs.material)
     implementation(libs.adaptive)

@@ -1,0 +1,11 @@
+RavenRetro, GNU AGPL version 3 uniquement
+https://github.com/GhostPunishR/RavenRetro
+
+Composants de la variante Game Boy Color
+
+RavenHybride, GNU AGPL version 3
+https://github.com/GhostPunishR/RavenHybride/tree/634de201b303c0905781c71b588eb2c714ccf304
+Cœur CGB et SDK compilés sans modification.
+
+Oboe 1.11.2, The Android Open Source Project, Apache License 2.0
+https://github.com/google/oboe/tree/1.11.2

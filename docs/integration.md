@@ -4,14 +4,14 @@
 
 L'examen initial de [ee2d864](https://github.com/GhostPunishR/RavenHybride/tree/ee2d86460b5a5d8fe1f30754e6646331d4ac2e1f) précédait l'[ajout du SDK C](https://github.com/GhostPunishR/RavenHybride/commit/f34fdfc8b63a307c3454a73aa4f9fe2fb63bbb2f). À la révision b5a52b1, RavenHybride expose une ABI C v1 via la cible statique `raven_cgb_sdk`. Utiliser directement [l'en-tête public](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/sdk/include/ravenhybride/cgb.h) et suivre [les règles du SDK](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/docs/cgb-sdk.md).
 
-Pour la phase 3, vérifier les points suivants avant d'intégrer ce fournisseur dans RavenRetro.
+L'[intégration de phase 3](cgb.md) applique les règles suivantes.
 
 - Contrôler `raven_cgb_abi_version()`. RavenHybride copie la ROM lors de la création du handle. RavenRetro sépare création et chargement. Différer la création du handle CGB jusqu'au chargement et le détruire une seule fois.
 - Transmettre les huit boutons groupés. Respecter le budget de `raven_cgb_run_frame` et distinguer VBlank, limite atteinte, STOP et défaut. Seule une trame achevée doit incrémenter le compteur de l'hôte.
 - Convertir les 160 × 144 pixels RGB555 en ARGB8888. Le PCM16 stéréo à 48 kHz est compté en paires côté RavenHybride et en valeurs individuelles côté RavenRetro.
 - Les blocs d'état, de RAM batterie et de RTC sont opaques. L'interface examinée ne permet pas de déclarer la capacité facultative de lecture mémoire du SDK RavenRetro.
 
-La [CI de RavenHybride](https://github.com/GhostPunishR/RavenHybride/actions/runs/53197042537) a réussi sous Linux avec le [test C17](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/tests/sdk/cgb_sdk_test.c) et en compilation Android ARM64 avec `BUILD_TESTING=OFF`. Le projet demande CMake 4.2 au minimum. RavenRetro utilise CMake 3.22.1. Vérifier la construction séparée des bibliothèques statiques, leur provenance et leurs licences, puis tester leur liaison et leur exécution dans l'APK. Aucun fichier de RavenHybride n'a été importé.
+La [CI de RavenHybride](https://github.com/GhostPunishR/RavenHybride/actions/runs/53197042537) a réussi sous Linux avec le [test C17](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/tests/sdk/cgb_sdk_test.c) et en compilation Android ARM64 avec `BUILD_TESTING=OFF`. Le projet demande CMake 4.2 au minimum. RavenRetro utilise CMake 3.22.1. La révision Android retenue est 634de20. Les sources de RavenHybride restent dans leur propre dépôt.
 
 ## SDK autonome et conformité
 

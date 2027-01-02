@@ -24,8 +24,12 @@ Prévoir Git, Python 3, un compilateur hôte C++20 avec UBSan, rustup, le JDK et
 sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;35.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
 python3 tools/check-tree.py
 tools/check-host.sh
+python3 -m pip install cmake==4.2.3 ninja==1.13.0
+tools/prepare-hybride.sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
+
+Depuis la phase 3, CMake 4.2.3 construit le [SDK CGB externe](cgb.md) dans build/hybride. Gradle conserve CMake 3.22.1 pour l'application. Après nettoyage de build/hybride, relancer la préparation. Pour compiler uniquement la scène de contrôle sans RavenHybride ni Oboe, omettre la préparation et utiliser `./gradlew -PwithHybride=false :app:assembleDebug`.
 
 Le contrôle des sources signale des motifs courants de secrets sans afficher les valeurs. Il ne garantit pas leur absence. CMake génère et valide le shader de test pour Vulkan 1.0 pendant la compilation native. Aucun rendu n'est demandé. Le mode expérimental `-std=c++2c` et la valeur de `__cplusplus` sont contrôlés, sans garantie de prise en charge complète de C++26. Le test hôte C++20 couvre uniquement l'ABI, y compris les refus de taille, version, rappel et réponse.
 

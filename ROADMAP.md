@@ -26,8 +26,8 @@ La priorité est une première expérience de bout en bout fiable, puis l'intég
 | --- | --- | --- | --- |
 | 0 | Toolchain et fondations | Build Android reproductible et preuve interlangage sur ARM64 | [Validée sur Xiaomi](docs/toolchain.md#essai-arm64-sur-telephone) |
 | 1 | Socle Android et frontière JNI | Interface minimale et cycle de vie vérifiés avec un hôte synthétique | [Validée sur Xiaomi](docs/session.md) |
-| 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | [En cours](docs/integration.md) |
-| 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | À faire |
+| 2 | Hôte multicœur, ABI C et SDK public | Session sûre et conformité d'un cœur externe indépendant | [Validée sur Xiaomi](docs/session.md) |
+| 3 | Première session réelle (CGB en priorité) | Premier cœur intégré : fichier, vidéo, audio, commandes, pause | [Essai Android à réaliser](docs/cgb.md) |
 | 4 | Persistance, sauvegardes et reprise | Sauvegarde/restauration fiable, intégrité et erreurs vérifiées | À faire |
 | 5 | Expérience Android complète | Navigation, contrôles, paramètres, skins et diagnostics cohérents | À faire |
 | 6 | Audio, vidéo et performance | Mesures sur appareils réels et stabilité prolongée | À faire |
@@ -108,10 +108,12 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 **Objectif :** réaliser une première expérience d'émulation complète. CGB est le candidat prioritaire, sous réserve de disponibilité de son ABI publique et de sa maturité réelle ; sinon choisir le premier cœur prêt suivant ces mêmes critères.
 
+**PARTIAL**. Le [scénario CGB](docs/cgb.md) passe avec le vrai cœur sur Linux. L'essai physique reste ouvert pour les fonctions Android.
+
 ### Travaux
 
-- [ ] Valider le contrat, la version, les artefacts et la provenance du premier cœur. Si l'ABI ou une capacité indispensable n'existe pas, documenter le prérequis et ne pas inventer d'implémentation dans RavenRetro.
-- [ ] Intégrer le cœur via l'hôte natif. Vérifier son enregistrement et ses capacités ; adapter uniquement une différence ABI constatée. Ne pas créer un adaptateur par console si le contrat commun suffit.
+- [x] Valider le contrat, la version, les artefacts et la provenance du premier cœur. Si l'ABI ou une capacité indispensable n'existe pas, documenter le prérequis et ne pas inventer d'implémentation dans RavenRetro.
+- [x] Intégrer le cœur via l'hôte natif. Vérifier son enregistrement et ses capacités ; adapter uniquement une différence ABI constatée. Ne pas créer un adaptateur par console si le contrat commun suffit.
 - [ ] Permettre l'ouverture d'un fichier fourni par l'utilisateur via le sélecteur système SAF. Gérer URI, descriptor ou copie temporaire justifiée, taille, format, accès retiré, annulation et erreurs sans accès global au stockage.
 - [ ] Afficher le framebuffer du cœur dans une surface native Vulkan : présentation, ratio, scaling et rotation ; conserver la résolution native du cœur et son format de pixels.
 - [ ] Intégrer la sortie audio native avec Oboe, gestion des buffers, format des échantillons, cadence et latence ; traiter focus audio, interruption et périphérique changé.
@@ -298,4 +300,4 @@ Une phase est considérée validée uniquement lorsque ses critères de sortie s
 
 En cas d'incompatibilité, de blocage d'ABI ou de défaut bloquant : isoler le problème, documenter les preuves et corriger le minimum nécessaire avant de poursuivre. Ne pas désactiver de tests, ajouter de stubs de production, inventer des mesures ou annoncer des fonctionnalités inexistantes. Les modifications de périmètre, de licence, de formats persistants et de contrat public doivent être décidées explicitement.
 
-**La priorité est de préparer la première session réelle sur Android en phase 3, en évaluant d’abord le [SDK CGB de RavenHybride](docs/integration.md) et ses conditions de distribution.**
+**La priorité est de valider la [session CGB](docs/cgb.md) sur téléphone ARM64.**

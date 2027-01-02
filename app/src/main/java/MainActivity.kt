@@ -2,6 +2,7 @@ package io.github.ghostpunishr.ravenretro
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -16,6 +17,11 @@ import java.io.IOException
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private val game by viewModels<GameViewModel>()
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean =
+        (game.state.value.playing && game.buttons.motion(event)) || super.dispatchGenericMotionEvent(event)
+
     private val session by viewModels<SessionViewModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,7 +41,7 @@ class MainActivity : ComponentActivity() {
             val scope = rememberCoroutineScope()
             RavenTheme(dark) {
                 RavenNavigation(
-                    session, appearance,
+                    session, game, appearance,
                     onTheme = { theme ->
                         scope.launch {
                             try {
@@ -56,10 +62,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        game.foreground(true)
         session.setForeground(true)
     }
 
     override fun onPause() {
+        game.foreground(false)
         session.setForeground(false)
         super.onPause()
     }

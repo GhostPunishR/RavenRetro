@@ -19,6 +19,8 @@ dependencyResolutionManagement {
                 includeGroupByRegex("com[.]android.*")
                 includeGroupByRegex("androidx[.].*")
                 includeGroup("com.google.testing.platform")
+                includeGroup("com.google.oboe")
+                includeGroup("com.google.prefab")
             }
         }
         mavenCentral()

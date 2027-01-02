@@ -36,3 +36,18 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_include_directories(raven PRIVATE ../sdk/include ../sdk/example)
     target_compile_definitions(raven PRIVATE RR_SDK_TEST)
 endif()
+
+option(RR_HYBRIDE "Intégrer RavenHybride CGB" ON)
+if(RR_HYBRIDE)
+    find_package(oboe REQUIRED CONFIG)
+    set(HYBRIDE "${CMAKE_CURRENT_SOURCE_DIR}/../build/hybride")
+    if(NOT EXISTS "${HYBRIDE}/include/ravenhybride/cgb.h")
+        message(FATAL_ERROR "Exécuter tools/prepare-hybride.sh avant Gradle")
+    endif()
+    target_sources(raven PRIVATE jni/game.cpp graphics/vulkan/player.cpp audio/player.cpp
+        core-host/registry/hybride.cpp)
+    target_include_directories(raven PRIVATE ../sdk/include "${HYBRIDE}/include")
+    target_link_libraries(raven PRIVATE oboe::oboe
+        "${HYBRIDE}/android/sdk/libraven_cgb_sdk.a"
+        "${HYBRIDE}/android/cores/cgb/libraven_cgb.a")
+endif()

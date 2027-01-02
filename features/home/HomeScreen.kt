@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-internal fun HomeScreen(wide: Boolean, launch: () -> Unit, settings: () -> Unit, diagnostics: () -> Unit) {
+internal fun HomeScreen(wide: Boolean, select: () -> Unit, launch: () -> Unit, settings: () -> Unit, diagnostics: () -> Unit) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp),
@@ -35,6 +35,18 @@ internal fun HomeScreen(wide: Boolean, launch: () -> Unit, settings: () -> Unit,
                 "ARM64", color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelMedium, letterSpacing = 1.sp,
             )
+        }
+        if (BuildConfig.HAS_CGB) Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.primaryContainer,
+        ) {
+            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("RavenHybride  ·  CGB", style = MaterialTheme.typography.labelLarge)
+                Text("Game Boy Color", style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold)
+                Text("Fichier .gbc non compressé  ·  Sans sauvegarde persistante")
+                ActionButton("Ouvrir un fichier GBC", R.drawable.ic_play, select)
+            }
         }
         if (wide) {
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
