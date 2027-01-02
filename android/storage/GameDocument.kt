@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.content.ContentResolver
 import android.net.Uri

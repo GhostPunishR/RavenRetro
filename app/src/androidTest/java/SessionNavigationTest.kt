@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed

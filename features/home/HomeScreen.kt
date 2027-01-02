@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -26,9 +26,9 @@ internal fun HomeScreen(wide: Boolean, select: () -> Unit, launch: () -> Unit, s
         verticalArrangement = Arrangement.spacedBy(24.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(painterResource(R.drawable.raven), null, Modifier.size(42.dp))
+            Image(painterResource(R.drawable.corvusretro), null, Modifier.size(42.dp))
             Text(
-                "RavenRetro", Modifier.padding(start = 8.dp).weight(1f).semantics { heading() },
+                "CorvusRetro", Modifier.padding(start = 8.dp).weight(1f).semantics { heading() },
                 fontWeight = FontWeight.ExtraBold, fontSize = 25.sp, letterSpacing = (-1).sp,
             )
             Text(
@@ -41,7 +41,7 @@ internal fun HomeScreen(wide: Boolean, select: () -> Unit, launch: () -> Unit, s
             color = MaterialTheme.colorScheme.primaryContainer,
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("RavenHybride  ·  CGB", style = MaterialTheme.typography.labelLarge)
+                Text("CorvusCore  ·  CGB", style = MaterialTheme.typography.labelLarge)
                 Text("Game Boy Color", style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold)
                 Text("Fichier .gbc non compressé  ·  Sans sauvegarde persistante")
@@ -99,7 +99,7 @@ private fun Tools(settings: () -> Unit, diagnostics: () -> Unit) {
             }
         }
         Text(
-            "RavenRetro ${BuildConfig.VERSION_NAME}", Modifier.padding(top = 20.dp),
+            "CorvusRetro ${BuildConfig.VERSION_NAME}", Modifier.padding(top = 20.dp),
             color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall,
         )
     }

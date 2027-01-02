@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest

@@ -1,27 +1,27 @@
 #pragma once
 
-#ifdef RR_SDK_TEST
+#ifdef CR_SDK_TEST
 #include "core_session.h"
 #include <example.h>
 #endif
 #include <cstdint>
 #include <limits>
 
-namespace raven {
+namespace corvusretro {
 
 // Accès sérialisé par le moniteur de SyntheticHost. Aucune adresse ne traverse JNI.
 struct Session {
     std::int64_t id = 0;
     unsigned frame = 0;
-#ifdef RR_SDK_TEST
+#ifdef CR_SDK_TEST
     CoreSession core;
 
     bool open() {
         Registry registry;
-        constexpr uint8_t input[] = {'R', 'R', 42};
-        return registry.add(rr_example()) == RR_OK &&
-               core.begin(registry.find("example"), RR_CAP_OBSERVATION) == RR_OK &&
-               core.load(input, "horizon") == RR_OK;
+        constexpr uint8_t input[] = {'C', 'R', 42};
+        return registry.add(cr_example()) == CR_OK &&
+               core.begin(registry.find("example"), CR_CAP_OBSERVATION) == CR_OK &&
+               core.load(input, "horizon") == CR_OK;
     }
 
     bool running() const { return core.state() == CoreState::running; }
@@ -30,15 +30,15 @@ struct Session {
         if (active == running())
             return true;
         if (!active)
-            return core.pause() == RR_OK;
+            return core.pause() == CR_OK;
 
         // Un pas par reprise. Une nouvelle surface réaffiche la même trame.
         uint32_t pixels[4], count = 0;
         int16_t samples[1600];
         Observation observed;
         uint8_t memory[4]{};
-        if (core.start() != RR_OK || core.step(0, pixels, samples, count) != RR_OK ||
-            count != 1600 || core.observe(0, memory, observed) != RR_OK ||
+        if (core.start() != CR_OK || core.step(0, pixels, samples, count) != CR_OK ||
+            count != 1600 || core.observe(0, memory, observed) != CR_OK ||
             observed.frame != uint64_t(frame) + 1 || memory[0] != 42 ||
             memory[1] != uint8_t(observed.frame) || memory[3] != 0xA5 ||
             pixels[0] != (0xFF2A0000u | (uint32_t(memory[1]) << 8)))
@@ -59,7 +59,7 @@ struct Session {
 #endif
 
     void close() {
-#ifdef RR_SDK_TEST
+#ifdef CR_SDK_TEST
         core.close();
 #else
         active_ = false;
@@ -107,4 +107,4 @@ class Sessions {
     std::int64_t last_id = 0;
 };
 
-} // namespace raven
+} // namespace corvusretro

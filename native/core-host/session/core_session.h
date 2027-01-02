@@ -9,7 +9,7 @@
 #include <span>
 #include <string>
 
-namespace raven {
+namespace corvusretro {
 
 enum class CoreState { inactive, loading, ready, running, paused, closing, error };
 
@@ -35,90 +35,90 @@ class CoreSession {
         return state_;
     }
 
-    rr_format format() const {
+    cr_format format() const {
         std::lock_guard lock(mutex_);
         return format_;
     }
 
-    int begin(const rr_core* core, std::uint32_t required = 0) {
+    int begin(const cr_core* core, std::uint32_t required = 0) {
         std::lock_guard lock(mutex_);
         if (state_ != CoreState::inactive)
-            return RR_BAD_STATE;
-        if (const int result = validate_core(core, required); result != RR_OK)
+            return CR_BAD_STATE;
+        if (const int result = validate_core(core, required); result != CR_OK)
             return result;
         state_ = CoreState::loading;
         core_ = core;
         instance_ = core_->create();
-        return instance_ ? RR_OK : fail(RR_CORE_FAILED);
+        return instance_ ? CR_OK : fail(CR_CORE_FAILED);
     }
 
     // L'annulation est possible entre begin et load, sans interruption asynchrone du cœur.
     int cancel() {
         std::lock_guard lock(mutex_);
         if (state_ != CoreState::loading)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         release();
-        return RR_OK;
+        return CR_OK;
     }
 
     int load(std::span<const std::uint8_t> data, std::string_view content_id) {
         std::lock_guard lock(mutex_);
         if (state_ != CoreState::loading)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         if (data.empty() || data.size() > UINT32_MAX || content_id.empty())
-            return fail(RR_INVALID);
+            return fail(CR_INVALID);
         content_id_ = content_id;
         const int result =
             core_->load(instance_, data.data(), static_cast<std::uint32_t>(data.size()), &format_);
-        if (result != RR_OK)
+        if (result != CR_OK)
             return fail(result);
         if (!valid_format())
-            return fail(RR_INCOMPATIBLE);
+            return fail(CR_INCOMPATIBLE);
         state_ = CoreState::ready;
-        return RR_OK;
+        return CR_OK;
     }
 
     int start() {
         std::lock_guard lock(mutex_);
         if (state_ != CoreState::ready && state_ != CoreState::paused)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         state_ = CoreState::running;
-        return RR_OK;
+        return CR_OK;
     }
 
     int pause() {
         std::lock_guard lock(mutex_);
         if (state_ != CoreState::running)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         state_ = CoreState::paused;
-        return RR_OK;
+        return CR_OK;
     }
 
-    // L'appelant réserve les buffers jusqu'au retour. Seul RR_OK autorise leur lecture.
+    // L'appelant réserve les buffers jusqu'au retour. Seul CR_OK autorise leur lecture.
     int step(std::uint32_t buttons, std::span<std::uint32_t> pixels,
              std::span<std::int16_t> samples, std::uint32_t& sample_count) {
         std::lock_guard lock(mutex_);
         sample_count = 0;
         if (state_ != CoreState::running)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         if (buttons & ~core_->button_mask)
-            return RR_INVALID;
+            return CR_INVALID;
         const auto area = format_.width * format_.height;
         if (pixels.size() < area || samples.size() < format_.max_samples)
-            return RR_BUFFER;
+            return CR_BUFFER;
         if (frame_ == UINT64_MAX)
-            return fail(RR_CORE_FAILED);
-        rr_frame frame{pixels.data(), area, samples.data(), format_.max_samples, 0};
+            return fail(CR_CORE_FAILED);
+        cr_frame frame{pixels.data(), area, samples.data(), format_.max_samples, 0};
         const int result = core_->step(instance_, buttons, &frame);
-        if (result != RR_OK)
+        if (result != CR_OK)
             return fail(result);
         if (frame.pixels != pixels.data() || frame.samples != samples.data() ||
             frame.pixel_capacity != area || frame.sample_capacity != format_.max_samples ||
             frame.sample_count > format_.max_samples || frame.sample_count % 2)
-            return fail(RR_BUFFER);
+            return fail(CR_BUFFER);
         ++frame_;
         sample_count = frame.sample_count;
-        return RR_OK;
+        return CR_OK;
     }
 
     int observe(std::uint32_t address, std::span<std::uint8_t> output,
@@ -127,26 +127,26 @@ class CoreSession {
         observation = {};
         if (state_ != CoreState::ready && state_ != CoreState::running &&
             state_ != CoreState::paused)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         if (!core_->read)
-            return RR_UNSUPPORTED;
+            return CR_UNSUPPORTED;
         if (output.empty())
-            return RR_INVALID;
+            return CR_INVALID;
         if (address >= format_.memory_size || output.size() > format_.memory_size - address)
-            return RR_BUFFER;
+            return CR_BUFFER;
         const auto size = static_cast<std::uint32_t>(output.size());
         if (core_->read(instance_, address, output.data(), size) != size) {
             std::fill(output.begin(), output.end(), 0);
-            return RR_BUFFER;
+            return CR_BUFFER;
         }
         observation = {core_->system, content_id_, frame_, state_};
-        return RR_OK;
+        return CR_OK;
     }
 
     int close() {
         std::lock_guard lock(mutex_);
         release();
-        return RR_OK;
+        return CR_OK;
     }
 
   private:
@@ -182,11 +182,11 @@ class CoreSession {
 
     mutable std::mutex mutex_;
     CoreState state_ = CoreState::inactive;
-    const rr_core* core_ = nullptr;
+    const cr_core* core_ = nullptr;
     void* instance_ = nullptr;
-    rr_format format_{};
+    cr_format format_{};
     std::uint64_t frame_ = 0;
     std::string content_id_;
 };
 
-} // namespace raven
+} // namespace corvusretro

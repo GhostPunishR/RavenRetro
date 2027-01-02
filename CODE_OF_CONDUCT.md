@@ -1,6 +1,6 @@
 # Code de conduite
 
-RavenRetro accueille les contributions et discussions techniques respectueuses, indépendamment de l'expérience, de la langue ou de l'origine des participants.
+CorvusRetro accueille les contributions et discussions techniques respectueuses, indépendamment de l'expérience, de la langue ou de l'origine des participants.
 
 ## Comportements attendus
 
@@ -18,4 +18,4 @@ Contacter le mainteneur par un moyen privé convenu. Si aucun canal privé n'est
 
 Le mainteneur peut modérer les contributions ou restreindre les interactions qui enfreignent ce code, de façon proportionnée et en tenant compte du contexte. Les participants ne doivent pas engager de représailles contre une personne effectuant un signalement de bonne foi.
 
-Ce code s'applique aux espaces du projet RavenRetro : issues, pull requests, commentaires, discussions et interactions directement liées à la contribution.
+Ce code s'applique aux espaces du projet CorvusRetro : issues, pull requests, commentaires, discussions et interactions directement liées à la contribution.

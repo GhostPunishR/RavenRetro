@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "../audio/player.h"
-#include "../core-host/registry/hybride.h"
+#include "../core-host/registry/corvuscore.h"
 #include "../core-host/session/core_session.h"
 #include "../graphics/vulkan/player.h"
 #include <android/native_window_jni.h>
@@ -9,7 +9,7 @@
 #include <vector>
 
 namespace {
-using namespace raven;
+using namespace corvusretro;
 using Clock = std::chrono::steady_clock;
 constexpr int video_error = -8, audio_error = -9;
 
@@ -28,18 +28,18 @@ struct Game {
 
     int load(std::span<const uint8_t> bytes) {
         Registry registry;
-        if (registry.add(hybride()) != RR_OK ||
-            core.begin(registry.find("ravenhybride-cgb")) != RR_OK)
-            return RR_INCOMPATIBLE;
+        if (registry.add(corvuscore_cgb()) != CR_OK ||
+            core.begin(registry.find("corvuscore-cgb")) != CR_OK)
+            return CR_INCOMPATIBLE;
         const int result = core.load(bytes, "document");
-        if (result != RR_OK)
+        if (result != CR_OK)
             return result;
         const auto format = core.format();
         pixels.resize(format.width * format.height);
         pcm.resize(format.max_samples);
         period = std::chrono::duration_cast<Clock::duration>(
             std::chrono::duration<double>(1 / format.fps));
-        return RR_OK;
+        return CR_OK;
     }
 
     int bind(JNIEnv* env, jobject surface, bool running) {
@@ -49,7 +49,7 @@ struct Game {
         video.reset();
         window.reset();
         if (!surface)
-            return RR_OK;
+            return CR_OK;
         window.reset(ANativeWindow_fromSurface(env, surface));
         if (!window)
             return video_error;
@@ -60,7 +60,7 @@ struct Game {
         if (drawn && !video->present(pixels.data()))
             return video_error;
         if (!running)
-            return RR_OK;
+            return CR_OK;
         audio = std::make_unique<Audio>();
         if (!audio->open(format.audio_hz))
             return audio_error;
@@ -70,10 +70,10 @@ struct Game {
 
     int tick(uint32_t pressed) {
         if (!audio || !video)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         uint32_t count = 0;
         const int result = core.step(pressed, pixels, pcm, count);
-        if (result != RR_OK)
+        if (result != CR_OK)
             return result;
         drawn = true;
         if (!audio->write(pcm.data(), count))
@@ -83,57 +83,57 @@ struct Game {
         // Aucun rattrapage en rafale après une interruption.
         deadline = std::max(deadline + period, Clock::now());
         std::this_thread::sleep_until(deadline);
-        return RR_OK;
+        return CR_OK;
     }
 };
 std::unique_ptr<Game> game;
 jlong generation = 0;
 } // namespace
 
-extern "C" JNIEXPORT jlong JNICALL Java_io_github_ghostpunishr_ravenretro_GameHost_open(
+extern "C" JNIEXPORT jlong JNICALL Java_io_github_corvussoftware_corvusretro_GameHost_open(
     JNIEnv* env, jobject, jbyteArray rom) noexcept {
     try {
         if (game || generation == INT64_MAX)
-            return RR_BAD_STATE;
+            return CR_BAD_STATE;
         const auto size = rom ? env->GetArrayLength(rom) : 0;
         if (size < 32768 || size > 8388608)
-            return RR_LOAD_FAILED;
+            return CR_LOAD_FAILED;
         std::vector<uint8_t> bytes(size);
         env->GetByteArrayRegion(rom, 0, size, reinterpret_cast<jbyte*>(bytes.data()));
         if (env->ExceptionCheck())
-            return RR_INVALID;
+            return CR_INVALID;
         auto next = std::make_unique<Game>();
         const int result = next->load(bytes);
-        if (result != RR_OK)
+        if (result != CR_OK)
             return result;
         game = std::move(next);
         return ++generation;
     } catch (...) {
-        return RR_CORE_FAILED;
+        return CR_CORE_FAILED;
     }
 }
 
-extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_GameHost_bind(
+extern "C" JNIEXPORT jint JNICALL Java_io_github_corvussoftware_corvusretro_GameHost_bind(
     JNIEnv* env, jobject, jlong id, jobject surface, jboolean running) noexcept {
     try {
         return game && generation == id ? game->bind(env, surface, running == JNI_TRUE)
-                                        : RR_BAD_STATE;
+                                        : CR_BAD_STATE;
     } catch (...) {
-        return RR_CORE_FAILED;
+        return CR_CORE_FAILED;
     }
 }
 
-extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_GameHost_tick(
+extern "C" JNIEXPORT jint JNICALL Java_io_github_corvussoftware_corvusretro_GameHost_tick(
     JNIEnv*, jobject, jlong id, jint buttons) noexcept {
     try {
-        return game && generation == id ? game->tick(buttons) : RR_BAD_STATE;
+        return game && generation == id ? game->tick(buttons) : CR_BAD_STATE;
     } catch (...) {
-        return RR_CORE_FAILED;
+        return CR_CORE_FAILED;
     }
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_io_github_ghostpunishr_ravenretro_GameHost_close(JNIEnv*, jobject, jlong id) noexcept {
+Java_io_github_corvussoftware_corvusretro_GameHost_close(JNIEnv*, jobject, jlong id) noexcept {
     if (generation == id)
         game.reset();
 }

@@ -1,8 +1,8 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 internal object NativeBridge {
     init {
-        System.loadLibrary("raven")
+        System.loadLibrary("corvusretro")
     }
 
     // Une rotation peut relancer l’activité pendant la sonde audio précédente.

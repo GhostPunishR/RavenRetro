@@ -31,8 +31,8 @@ else
     cmake -S sdk/example -B "$out/example" "${args[@]}"
     cmake --build "$out/example"
     cmake --install "$out/example" --prefix "$out/provider"
-    cmake -S tests -B "$out/tests" "${args[@]}" -DRR_TEST_RAVENCORE=ON \
-        -DRR_EXAMPLE_PREFIX="$out/provider" -DRavenCore_DIR="$out/package/lib/cmake/RavenCore" \
+    cmake -S tests -B "$out/tests" "${args[@]}" -DCR_TEST_RAVENCORE=ON \
+        -DCR_EXAMPLE_PREFIX="$out/provider" -DRavenCore_DIR="$out/package/lib/cmake/RavenCore" \
         -DCMAKE_FIND_ROOT_PATH="$out/provider;$out/package"
     cmake --build "$out/tests" --parallel 2
 fi

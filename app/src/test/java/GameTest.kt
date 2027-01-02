@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import java.io.ByteArrayInputStream
 import java.io.IOException

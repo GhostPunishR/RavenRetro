@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.view.Surface
 import android.view.SurfaceHolder
@@ -90,7 +90,7 @@ private fun ControlsPanel(
             !state.focus -> "Audio suspendu"
             else -> "160 × 144  ·  48 kHz"
         }
-        Text("RavenHybride  ·  $label", style = MaterialTheme.typography.labelLarge)
+        Text("CorvusCore  ·  $label", style = MaterialTheme.typography.labelLarge)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {

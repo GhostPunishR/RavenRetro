@@ -2,7 +2,7 @@
 #pragma once
 
 #include <array>
-#include <ravenretro/core.h>
+#include <corvusretro/core.h>
 
-extern "C" const rr_core* raven_gbc(void);
+extern "C" const cr_core* ravencore_gbc(void);
 std::array<uint8_t, 32768> gbc_fixture();

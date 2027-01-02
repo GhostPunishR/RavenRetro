@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace raven {
+namespace corvusretro {
 
 // Usage séquentiel sur le fil de session. La fenêtre reste valide jusqu'à la
 // destruction ou la prochaine ouverture. L'appelant conserve la propriété des pixels.
@@ -25,4 +25,4 @@ class Video {
     std::unique_ptr<Renderer> renderer_;
 };
 
-} // namespace raven
+} // namespace corvusretro

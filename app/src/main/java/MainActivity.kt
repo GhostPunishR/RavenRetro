@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.content.Intent
 import android.os.Bundle
@@ -39,8 +39,8 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(bars, bars)
             }
             val scope = rememberCoroutineScope()
-            RavenTheme(dark) {
-                RavenNavigation(
+            CorvusRetroTheme(dark) {
+                CorvusRetroNavigation(
                     session, game, appearance,
                     onTheme = { theme ->
                         scope.launch {

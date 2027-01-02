@@ -1,19 +1,23 @@
 <div align="center">
 
-# RavenRetro
+<a href="https://github.com/CorvusSoftware">
+  <img src="https://github.com/CorvusSoftware.png" alt="Logo de CorvusSoftware" width="112" height="112">
+</a>
+
+# CorvusRetro
 
 **Frontend universel d'émulation rétro multicœur · Android natif**
 
 *Une application, des cœurs indépendants, une expérience unifiée.*
 
-[![Android](https://img.shields.io/badge/Plateforme-Android-3DDC84?logo=android&logoColor=white)](app/)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Interface-7F52FF?logo=kotlin&logoColor=white)](android/)
-[![C++26](https://img.shields.io/badge/C%2B%2B26-H%C3%B4te%20natif-00599C?logo=cplusplus&logoColor=white)](native/)
-[![Rust](https://img.shields.io/badge/Rust-S%C3%A9curit%C3%A9%20des%20donn%C3%A9es-000000?logo=rust&logoColor=white)](rust/)
-[![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?logo=vulkan&logoColor=white)](native/graphics/)
-[![Licence AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-663399?logo=gnu&logoColor=white)](LICENSE)
+[![Android](https://img.shields.io/badge/Plateforme-Android-3DDC84?style=plastic&logo=android&logoColor=white)](app/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Interface-7F52FF?style=plastic&logo=kotlin&logoColor=white)](android/)
+[![C++26](https://img.shields.io/badge/C%2B%2B26-H%C3%B4te%20natif-00599C?style=plastic&logo=cplusplus&logoColor=white)](native/)
+[![Rust](https://img.shields.io/badge/Rust-S%C3%A9curit%C3%A9%20des%20donn%C3%A9es-000000?style=plastic&logo=rust&logoColor=white)](rust/)
+[![Vulkan](https://img.shields.io/badge/Vulkan-Graphismes-AC162C?style=plastic&logo=vulkan&logoColor=white)](native/graphics/)
+[![Licence AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-663399?style=plastic&logo=gnu&logoColor=white)](LICENSE)
 
-**[Publications](https://github.com/GhostPunishR/RavenRetro/releases) · [Roadmap](ROADMAP.md) · [Documentation](docs/) · [Contribuer](CONTRIBUTING.md) · [Signaler un problème](https://github.com/GhostPunishR/RavenRetro/issues)**
+**[Publications](https://github.com/CorvusSoftware/CorvusRetro/releases) · [Roadmap](ROADMAP.md) · [Documentation](docs/) · [Contribuer](CONTRIBUTING.md) · [Signaler un problème](https://github.com/CorvusSoftware/CorvusRetro/issues)**
 
 </div>
 
@@ -21,11 +25,11 @@
 
 ## À propos
 
-**RavenRetro** est un projet d'application native dédiée à l'émulation des consoles rétro. Il réunit des cœurs indépendants derrière une interface commune, avec Android comme première plateforme cible.
+**CorvusRetro** est un projet d'application native dédiée à l'émulation des consoles rétro. Il réunit des cœurs indépendants derrière une interface commune, avec Android comme première plateforme cible.
 
-L'application est conçue comme un frontend universel. Le projet **[RavenHybride](https://github.com/GhostPunishR/RavenHybride)** en est le premier fournisseur de cœurs, mais n'est pas une dépendance obligatoire. Les développeurs tiers doivent pouvoir intégrer leurs propres cœurs via un contrat public, documenté et versionné, sous réserve de compatibilité technique et de licence. Chaque cœur reste responsable de son modèle matériel et de son exécution. RavenRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
+L'application est conçue comme un frontend universel. Le projet **[CorvusCore](https://github.com/CorvusSoftware/CorvusCore)** en est le premier fournisseur de cœurs, mais n'est pas une dépendance obligatoire. Les développeurs tiers doivent pouvoir intégrer leurs propres cœurs via un contrat public, documenté et versionné, sous réserve de compatibilité technique et de licence. Chaque cœur reste responsable de son modèle matériel et de son exécution. CorvusRetro prend en charge l'expérience utilisateur et les services natifs dont les cœurs ont besoin.
 
-Le [SDK en préversion](sdk/README.md) permet de tester un cœur indépendant. Le [test Game Boy Color avec RavenCore](docs/integration.md) fonctionne sur Linux. L'APK de développement ARM64 permet d'[ouvrir un fichier CGB avec RavenHybride](docs/cgb.md). La validation sur téléphone reste en cours. Les sauvegardes ne sont pas encore persistantes.
+Le [SDK en préversion](sdk/README.md) permet de tester un cœur indépendant. Le [test Game Boy Color avec RavenCore](docs/integration.md) fonctionne sur Linux. L'APK de développement ARM64 permet d'[ouvrir un fichier CGB avec CorvusCore](docs/cgb.md). La validation sur téléphone reste en cours. Les sauvegardes ne sont pas encore persistantes.
 
 ## Expérience et principes
 
@@ -41,7 +45,7 @@ Le [SDK en préversion](sdk/README.md) permet de tester un cœur indépendant. L
 | Fichiers | Ouverture des fichiers sélectionnés par l'utilisateur via le sélecteur système Android |
 | Confidentialité | Fonctionnement local, sans compte obligatoire ni base de données SQL |
 
-> Ce tableau présente les objectifs permanents du projet, et non la liste des fonctions déjà disponibles. Ce README décrit l'identité et l'architecture pérennes de RavenRetro ; les consoles prises en charge, les appareils compatibles et les fonctionnalités livrées sont précisés dans les notes des versions publiées.
+> Ce tableau présente les objectifs permanents du projet, et non la liste des fonctions déjà disponibles. Ce README décrit l'identité et l'architecture pérennes de CorvusRetro ; les consoles prises en charge, les appareils compatibles et les fonctionnalités livrées sont précisés dans les notes des versions publiées.
 
 ## Architecture
 
@@ -85,7 +89,7 @@ Le frontend ne réimplémente pas les cœurs et ne dépend pas de leurs détails
 
 ## Publications et installation
 
-Les distributions officielles, lorsqu'elles sont disponibles, se trouvent dans les **[Releases GitHub](https://github.com/GhostPunishR/RavenRetro/releases)**. Consultez les notes de publication pour connaître les plateformes, les exigences techniques et les limitations de chaque version.
+Les distributions officielles, lorsqu'elles sont disponibles, se trouvent dans les **[Releases GitHub](https://github.com/CorvusSoftware/CorvusRetro/releases)**. Consultez les notes de publication pour connaître les plateformes, les exigences techniques et les limitations de chaque version.
 
 Utilisez uniquement des jeux et fichiers que vous êtes autorisé à utiliser. Exportez vos sauvegardes avant une désinstallation ou un changement de version nécessitant une migration.
 
@@ -99,18 +103,18 @@ Les contributions respectent les règles du projet dans [AGENTS.md](AGENTS.md) :
 
 ## Sécurité, confidentialité et droits
 
-RavenRetro ne fournit ni jeux, ni ROMs commerciales, ni BIOS ou firmware propriétaire. Il ne contient pas de bibliothèque ou de catalogue de jeux intégré et n'assure pas le téléchargement de jeux. L'utilisateur sélectionne ses propres fichiers.
+CorvusRetro ne fournit ni jeux, ni ROMs commerciales, ni BIOS ou firmware propriétaire. Il ne contient pas de bibliothèque ou de catalogue de jeux intégré et n'assure pas le téléchargement de jeux. L'utilisateur sélectionne ses propres fichiers.
 
-Le code original de RavenRetro est distribué sous [GNU Affero General Public License version 3 uniquement](LICENSE) (SPDX : `AGPL-3.0-only`).
+Le code original de CorvusRetro est distribué sous [GNU Affero General Public License version 3 uniquement](LICENSE) (SPDX : `AGPL-3.0-only`).
 
 RetroAchievements est le seul service de succès en ligne prévu. Son utilisation est facultative et nécessite l'accord de l'utilisateur et un compte RetroAchievements ; l'émulation locale reste indépendante du service.
 
-RavenRetro est indépendant des fabricants de consoles et n'est affilié à aucun d'entre eux. Les marques et contenus tiers appartiennent à leurs titulaires respectifs. Les conditions de licence et les attributions applicables aux composants doivent être respectées lors de toute intégration ou distribution.
+CorvusRetro est indépendant des fabricants de consoles et n'est affilié à aucun d'entre eux. Les marques et contenus tiers appartiennent à leurs titulaires respectifs. Les conditions de licence et les attributions applicables aux composants doivent être respectées lors de toute intégration ou distribution.
 
 ---
 
 <div align="center">
 
-**RavenRetro · By GhostPunishR**
+<sub>Développé en open source par <a href="https://github.com/CorvusSoftware">CorvusSoftware</a> · Universalité · Précision · Portabilité</sub>
 
 </div>

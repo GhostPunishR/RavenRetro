@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.app.Activity
 import android.content.ClipData
@@ -20,7 +20,7 @@ class ProbeActivity : Activity() {
             Build.VERSION.RELEASE, Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS.first(),
         )
         findViewById<TextView>(R.id.device).text = device
-        thread(name = "RavenProbe") {
+        thread(name = "CorvusRetroProbe") {
             val result = try {
                 report(NativeBridge.probe())
             } catch (_: LinkageError) {
@@ -29,7 +29,7 @@ class ProbeActivity : Activity() {
             runOnUiThread {
                 if (isDestroyed || isFinishing) return@runOnUiThread
                 // Garder les trois lignes attendues par check-device.sh sans données du téléphone.
-                Log.i("RavenProbe", result)
+                Log.i("CorvusRetroProbe", result)
                 findViewById<TextView>(R.id.results).text = result
                 findViewById<Button>(R.id.copy).apply {
                     isEnabled = true

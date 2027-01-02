@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.view.Surface
 
@@ -10,7 +10,7 @@ import android.view.Surface
  */
 internal object SyntheticHost {
     init {
-        System.loadLibrary("raven")
+        System.loadLibrary("corvusretro")
     }
 
     /** Identifiant opaque strictement positif, ou 0 si le registre est plein. */

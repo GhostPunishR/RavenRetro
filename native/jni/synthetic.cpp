@@ -7,16 +7,17 @@ int present(ANativeWindow* window, unsigned frame) noexcept;
 #endif
 
 namespace {
-raven::Sessions sessions;
+corvusretro::Sessions sessions;
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_io_github_ghostpunishr_ravenretro_SyntheticHost_create(JNIEnv*, jobject) noexcept {
+Java_io_github_corvussoftware_corvusretro_SyntheticHost_create(JNIEnv*, jobject) noexcept {
     return sessions.create();
 }
 
-extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_SyntheticHost_setRunning(
-    JNIEnv*, jobject, jlong id, jboolean running) noexcept {
+extern "C" JNIEXPORT jint JNICALL
+Java_io_github_corvussoftware_corvusretro_SyntheticHost_setRunning(JNIEnv*, jobject, jlong id,
+                                                                   jboolean running) noexcept {
     auto* session = sessions.find(id);
     if (!session)
         return -1;
@@ -28,19 +29,19 @@ extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_Synthet
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_io_github_ghostpunishr_ravenretro_SyntheticHost_state(JNIEnv*, jobject, jlong id) noexcept {
+Java_io_github_corvussoftware_corvusretro_SyntheticHost_state(JNIEnv*, jobject, jlong id) noexcept {
     const auto* session = sessions.find(id);
     return session ? static_cast<int>(session->running()) : -1;
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_io_github_ghostpunishr_ravenretro_SyntheticHost_frame(JNIEnv*, jobject, jlong id) noexcept {
+Java_io_github_corvussoftware_corvusretro_SyntheticHost_frame(JNIEnv*, jobject, jlong id) noexcept {
     const auto* session = sessions.find(id);
     return session ? static_cast<jlong>(session->frame) : -1;
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_io_github_ghostpunishr_ravenretro_SyntheticHost_close(JNIEnv*, jobject, jlong id) noexcept {
+Java_io_github_corvussoftware_corvusretro_SyntheticHost_close(JNIEnv*, jobject, jlong id) noexcept {
     auto* session = sessions.find(id);
     if (!session)
         return -1;
@@ -49,7 +50,7 @@ Java_io_github_ghostpunishr_ravenretro_SyntheticHost_close(JNIEnv*, jobject, jlo
 }
 
 #ifdef __ANDROID__
-extern "C" JNIEXPORT jint JNICALL Java_io_github_ghostpunishr_ravenretro_SyntheticHost_render(
+extern "C" JNIEXPORT jint JNICALL Java_io_github_corvussoftware_corvusretro_SyntheticHost_render(
     JNIEnv* env, jobject, jlong id, jobject surface) noexcept {
     const auto* session = sessions.find(id);
     if (!session)

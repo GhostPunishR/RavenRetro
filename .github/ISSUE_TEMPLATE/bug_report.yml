@@ -1,10 +1,10 @@
 name: "Rapport de bug"
-description: "Signaler un dysfonctionnement reproductible de RavenRetro."
+description: "Signaler un dysfonctionnement reproductible de CorvusRetro."
 title: "[Bug] "
 body:
   - type: "markdown"
     attributes:
-      value: "Vérifiez les issues existantes. Ne joignez ni ROM commerciale, sauvegarde personnelle, secret ni donnée confidentielle. Pour une vulnérabilité, consultez [SECURITY.md](https://github.com/GhostPunishR/RavenRetro/blob/main/SECURITY.md)."
+      value: "Vérifiez les issues existantes. Ne joignez ni ROM commerciale, sauvegarde personnelle, secret ni donnée confidentielle. Pour une vulnérabilité, consultez le fichier SECURITY.md situé à la racine de ce dépôt."
   - type: "input"
     id: "version"
     attributes:

@@ -8,7 +8,7 @@ namespace oboe {
 class AudioStream;
 }
 
-namespace raven {
+namespace corvusretro {
 struct AudioQueue;
 
 // Ouverture, alimentation et fermeture sur le seul fil d'émulation, hors UI.
@@ -29,4 +29,4 @@ class Audio {
     std::shared_ptr<oboe::AudioStream> stream_;
     uint32_t rate_ = 0;
 };
-} // namespace raven
+} // namespace corvusretro

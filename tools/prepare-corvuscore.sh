@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
-out="$(cd "$(dirname "$0")/.." && pwd)/build/hybride"
+out="$(cd "$(dirname "$0")/.." && pwd)/build/corvuscore"
 revision=634de201b303c0905781c71b588eb2c714ccf304
 mkdir -p "$out"
 if [[ $# == 0 && ! -d "$out/source" ]]; then
-    git clone --no-checkout https://github.com/GhostPunishR/RavenHybride.git "$out/source"
+    git clone --no-checkout https://github.com/CorvusSoftware/CorvusCore.git "$out/source"
     git -C "$out/source" checkout --detach "$revision"
 fi
 src=$(realpath "${1:-$out/source}")
 if [[ $(git -C "$src" rev-parse HEAD) != "$revision" || -n $(git -C "$src" status --porcelain) ]]; then
-    echo "RavenHybride attendu à $revision avec arbre propre." >&2
+    echo "CorvusCore attendu à $revision avec arbre propre." >&2
     exit 1
 fi
 cmake -S "$src" -B "$out/android" -G Ninja -DCMAKE_BUILD_TYPE=Release \

@@ -4,7 +4,7 @@ title: "[Core] "
 body:
   - type: "markdown"
     attributes:
-      value: "Le SDK public est prévu en phase 2. Consultez [CONTRIBUTING.md](https://github.com/GhostPunishR/RavenRetro/blob/main/CONTRIBUTING.md). Ne joignez aucune ROM commerciale, BIOS, firmware propriétaire ni binaire sans droit de redistribution."
+      value: "Le SDK public est prévu en phase 2. Consultez [CONTRIBUTING.md](https://github.com/CorvusSoftware/CorvusRetro/blob/main/CONTRIBUTING.md). Ne joignez aucune ROM commerciale, BIOS, firmware propriétaire ni binaire sans droit de redistribution."
   - type: "input"
     id: "core"
     attributes:
@@ -28,7 +28,7 @@ body:
     id: "abi"
     attributes:
       label: "Contrat ABI C"
-      description: "Version, documentation publique, symboles et différences avec le contrat d'intégration RavenRetro si connu."
+      description: "Version, documentation publique, symboles et différences avec le contrat d'intégration CorvusRetro si connu."
     validations:
       required: true
   - type: "textarea"

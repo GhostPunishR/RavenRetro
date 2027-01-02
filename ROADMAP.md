@@ -1,12 +1,12 @@
-# ROADMAP.md - RavenRetro
+# ROADMAP.md - CorvusRetro
 
-Feuille de route de développement de RavenRetro, frontend d'émulation rétro multicœur natif, avec Android comme première plateforme. Le projet est distribué sous [AGPL-3.0-only](LICENSE).
+Feuille de route de développement de CorvusRetro, frontend d'émulation rétro multicœur natif, avec Android comme première plateforme. Le projet est distribué sous [AGPL-3.0-only](LICENSE).
 
 Cette feuille de route décrit les objectifs, pas des fonctionnalités déjà implémentées. Le [README](README.md) présente l'identité stable du projet ; les décisions évolutives, les limites, les preuves et les versions publiées sont documentées séparément. Les règles de contribution se trouvent dans [AGENTS.md](AGENTS.md).
 
 ## 1. Objectif et périmètre
 
-Construire un frontend universel, indépendant de la logique matérielle des consoles. RavenHybride est le premier fournisseur de cœurs mais ne constitue pas une dépendance obligatoire : des développeurs externes doivent pouvoir intégrer leurs propres cœurs via le contrat d'intégration public, dans le respect des licences compatibles.
+Construire un frontend universel, indépendant de la logique matérielle des consoles. CorvusCore est le premier fournisseur de cœurs mais ne constitue pas une dépendance obligatoire : des développeurs externes doivent pouvoir intégrer leurs propres cœurs via le contrat d'intégration public, dans le respect des licences compatibles.
 
 - Android natif en premier, ARM64 prioritaire. Téléphones, tablettes et appareils pliables pris en compte.
 - Kotlin, Jetpack Compose, Material 3 Adaptive et Navigation 3 pour l'expérience Android.
@@ -18,7 +18,7 @@ Construire un frontend universel, indépendant de la logique matérielle des con
 - Module universel de succès optionnel, indépendant de la provenance des cœurs. RetroAchievements, intégré via sa bibliothèque officielle rcheevos (rc_client), est l'unique fournisseur. L'émulation locale reste fonctionnelle sans compte, connexion ni service de succès.
 - Aucune réécriture anticipée des cœurs, aucun JIT frontend, aucun backend supplémentaire sans besoin démontré, aucune nouvelle plateforme avant la validation Android.
 
-La priorité est une première expérience de bout en bout fiable, puis l'intégration progressive des autres cœurs. La précision matérielle appartient au cœur ; RavenRetro doit préserver ses contrats, son temps émulé et ses données.
+La priorité est une première expérience de bout en bout fiable, puis l'intégration progressive des autres cœurs. La précision matérielle appartient au cœur ; CorvusRetro doit préserver ses contrats, son temps émulé et ses données.
 
 ## 2. Vue d'ensemble des phases
 
@@ -81,7 +81,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 ## 5. Phase 2 - Hôte multicœur et contrat ABI C
 
-**Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à RavenHybride.
+**Objectif :** disposer d'un hôte universel capable d'intégrer un cœur indépendant par son contrat public, avec une gestion sûre des sessions et des ressources, sans dépendance obligatoire à CorvusCore.
 
 **PASS**. Le [bilan des tests](docs/integration.md) couvre le SDK autonome et RavenCore GBC sur Linux. L’[essai manuel sur Xiaomi](docs/session.md) confirme le cycle de vie du cœur synthétique dans l’APK 0.2.0-dev.1.
 
@@ -89,10 +89,10 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 - [x] Examiner la documentation et les en-têtes publics versionnés de l'ABI C des cœurs à intégrer. Identifier types, version, symboles, capacités, initialisation, exécution, arrêt, entrées et sorties, propriétés mémoire et erreurs réellement exposées.
 - [x] Définir une stratégie d'intégration reproductible des artefacts versionnés (sources ou bibliothèques selon le contrat), avec compatibilité ABI, traçabilité, intégrité et vérification des licences. Ne pas intégrer une bibliothèque native téléchargée arbitrairement à l'exécution.
-- [x] Définir et publier le contrat d'intégration RavenRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
+- [x] Définir et publier le contrat d'intégration CorvusRetro : spécification versionnée, exigences de build et d'enregistrement, règles de compatibilité, types et durées de vie, gestion des erreurs et négociation des capacités. Réutiliser les contrats C canoniques existants lorsque compatibles ; éviter tout doublon de contrat matériel.
 - [x] Prévoir et documenter dans le contrat public une capacité facultative de succès, indépendante de tout fournisseur : identifiant matériel du système, identification du contenu, régions de mémoire accessibles en lecture seule, tailles et sémantique d'adresses, observation cohérente à la trame et événements de session. Tester avec le cœur synthétique le contrat de lecture, les limites et l'absence de capacité. Aucun fournisseur réseau n'est implémenté par anticipation.
-- [x] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de RavenHybride ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
-- [x] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans RavenHybride, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
+- [x] Fournir un SDK minimal dans sdk/, avec documentation, exemple de cœur synthétique autonome et suite de conformité dans tests/. Le SDK doit permettre à un développeur tiers de construire et intégrer un cœur sans dépendre de CorvusCore ; un éventuel adaptateur cible uniquement l'incompatibilité ABI observée.
+- [x] Tester le parcours d'intégration à partir d'un cœur synthétique compilé séparément, sans CorvusCore, y compris les versions incompatibles, capacités non supportées et erreurs de chargement. L'intégration autorisée passe d'abord par le build ; ne pas accepter de bibliothèques arbitraires téléchargées à l'exécution.
 - [x] Créer un registre natif des cœurs intégrés et des capacités réellement disponibles. Une extension de fichier ne suffit jamais à valider un contenu ou choisir irrévocablement un cœur.
 - [x] Implémenter une machine d'états de session explicite : inactive, chargement, prête, en cours, pause, fermeture, erreur. Vérifier transitions, annulation et libération après erreur partielle.
 - [x] Définir la coordination hôte/cœur, l'arrêt propre, les règles de threading et les points de synchronisation nécessaires ; préserver le temps émulé du cœur.
@@ -100,7 +100,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 - [x] Mettre en place un cœur de test synthétique strictement réservé aux tests pour contrôler appels, erreurs, capacités, tailles, incompatibilité de version et ressources. Aucune exception C++ ni panique Rust ne traverse JNI/FFI.
 - [x] Tester création/fermeture répétées, double fermeture, callbacks tardifs, perte de surface, entrées invalides, échec de chargement, incompatibilité ABI et interruptions concurrentes.
 
-**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans RavenHybride. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur. La capacité facultative de lecture mémoire et d'observation de session est vérifiée avec le cœur synthétique ; un cœur qui ne l'expose pas reste intégrable.
+**Validation de sortie :** le cycle de vie de session synthétique est complet, les erreurs sont propagées et l'ABI vérifiée ; aucun handle ou buffer ne survit indûment. Les tests JNI, ABI et natifs passent avec les sanitizers compatibles. Le contrat public, le SDK et les tests de conformité permettent de construire et intégrer un cœur synthétique indépendant, sans CorvusCore. Le test synthétique n'est pas présenté comme une validation de compatibilité avec un vrai cœur. La capacité facultative de lecture mémoire et d'observation de session est vérifiée avec le cœur synthétique ; un cœur qui ne l'expose pas reste intégrable.
 
 **Dossiers :** native/core-host/registry/, native/core-host/session/, native/jni/, native/timing/, native/input/, sdk/, tests/native/, tests/integration/, docs/.
 
@@ -112,7 +112,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 ### Travaux
 
-- [x] Valider le contrat, la version, les artefacts et la provenance du premier cœur. Si l'ABI ou une capacité indispensable n'existe pas, documenter le prérequis et ne pas inventer d'implémentation dans RavenRetro.
+- [x] Valider le contrat, la version, les artefacts et la provenance du premier cœur. Si l'ABI ou une capacité indispensable n'existe pas, documenter le prérequis et ne pas inventer d'implémentation dans CorvusRetro.
 - [x] Intégrer le cœur via l'hôte natif. Vérifier son enregistrement et ses capacités ; adapter uniquement une différence ABI constatée. Ne pas créer un adaptateur par console si le contrat commun suffit.
 - [ ] Permettre l'ouverture d'un fichier fourni par l'utilisateur via le sélecteur système SAF. Gérer URI, descriptor ou copie temporaire justifiée, taille, format, accès retiré, annulation et erreurs sans accès global au stockage.
 - [ ] Afficher le framebuffer du cœur dans une surface native Vulkan : présentation, ratio, scaling et rotation ; conserver la résolution native du cœur et son format de pixels.
@@ -133,7 +133,7 @@ Le [guide de la session synthétique](docs/session.md) consigne les vérificatio
 
 - [ ] Définir les réglages via DataStore et leur schéma versionné, valeurs par défaut, validation, migration et récupération après corruption.
 - [ ] Identifier les contrats réels de sauvegarde persistante et d'état instantané du cœur. Séparer ces deux usages ; ne jamais déduire qu'un format est universel.
-- [ ] Définir l'organisation des fichiers de sauvegarde, leur identité par contenu du jeu et compatibilité cœur/format. Un conteneur RavenRetro doit être versionné, borné et validé, sans embarquer la ROM ni les pointeurs hôtes.
+- [ ] Définir l'organisation des fichiers de sauvegarde, leur identité par contenu du jeu et compatibilité cœur/format. Un conteneur CorvusRetro doit être versionné, borné et validé, sans embarquer la ROM ni les pointeurs hôtes.
 - [ ] Développer en Rust les fonctions de validation, d'intégrité et de persistance justifiées. Définir explicitement la frontière C, la propriété du buffer et les résultats d'erreur.
 - [ ] Garantir les écritures atomiques ou une récupération vérifiée en cas de panne, sans écraser une sauvegarde saine. Gérer manque d'espace, accès refusé, interruption d'écriture et fichiers tronqués.
 - [ ] Synchroniser la capture ou la restauration avec un point cohérent de la session ; refuser les états invalides avant d'affecter l'émulation. Ne pas mélanger les sauvegardes de cœurs incompatibles.
@@ -190,7 +190,7 @@ Les intégrations sont conditionnées par l'état réel et les contrats publics 
 
 Pour chaque nouveau cœur :
 
-- [ ] Vérifier licence, provenance, version, artefact, contrat C et compatibilité ARM64, que le cœur provienne de RavenHybride ou d'un développeur externe.
+- [ ] Vérifier licence, provenance, version, artefact, contrat C et compatibilité ARM64, que le cœur provienne de CorvusCore ou d'un développeur externe.
 - [ ] Exécuter les tests de conformité SDK et documenter les éventuelles différences ABI ainsi que les adaptations nécessaires ; ne pas présumer que toute ABI C est compatible.
 - [ ] Recenser les capacités : contenu accepté, nombre d'écrans, pixels, audio, boutons, périphériques, sauvegardes, états instantanés et éventuelles exigences de fichiers utilisateur.
 - [ ] Intégrer le cœur dans le registre sans dupliquer l'hôte. Documenter les adaptations nécessaires ; mutualiser uniquement les responsabilités réellement communes.

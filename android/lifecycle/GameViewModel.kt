@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.content.ContentResolver
 import android.net.Uri
@@ -147,7 +147,7 @@ internal class GameViewModel : ViewModel() {
 private fun failure(code: Int): String = when (code) {
     -2 -> "Version du cœur incompatible."
     -3 -> "Le cœur n’a pas atteint la prochaine trame (STOP ou limite atteinte)."
-    -5 -> "Cartouche refusée par RavenHybride. Choisissez un fichier GBC non compressé."
+    -5 -> "Cartouche refusée par CorvusCore. Choisissez un fichier GBC non compressé."
     -8 -> "Présentation Vulkan indisponible."
     -9 -> "Impossible de démarrer ou de rétablir la sortie audio."
     else -> "Erreur du cœur ($code)."

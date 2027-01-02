@@ -20,43 +20,43 @@ void destroy(void* instance) noexcept {
         ravenemu_destroy(static_cast<ravenemu_bridge*>(instance));
 }
 
-int32_t load(void* instance, const uint8_t* data, uint32_t size, rr_format* format) noexcept {
+int32_t load(void* instance, const uint8_t* data, uint32_t size, cr_format* format) noexcept {
     if (!instance || !data || !size || !format)
-        return RR_INVALID;
+        return CR_INVALID;
     auto* core = static_cast<ravenemu_bridge*>(instance);
     if (!ravenemu_load(core, data, size, nullptr, 0))
-        return RR_LOAD_FAILED;
+        return CR_LOAD_FAILED;
     const auto fps = ravenemu_video_fps(core);
     const auto rate = ravenemu_audio_rate(core);
     if (ravenemu_video_width(core) != 160 || ravenemu_video_height(core) != 144 ||
         !std::isfinite(fps) || fps <= 0 || rate <= 0 || 2 * std::ceil(rate / fps) > sample_limit) {
-        return RR_INCOMPATIBLE;
+        return CR_INCOMPATIBLE;
     }
     *format = {160, 144, fps, static_cast<uint32_t>(rate), sample_limit, memory_limit};
-    return RR_OK;
+    return CR_OK;
 }
 
-int32_t step(void* instance, uint32_t pressed, rr_frame* frame) noexcept {
+int32_t step(void* instance, uint32_t pressed, cr_frame* frame) noexcept {
     if (!instance || !frame || !frame->pixels || !frame->samples)
-        return RR_INVALID;
+        return CR_INVALID;
     frame->sample_count = 0;
     if (pressed & ~buttons)
-        return RR_UNSUPPORTED;
+        return CR_UNSUPPORTED;
     if (frame->pixel_capacity < 160 * 144 || frame->sample_capacity < sample_limit)
-        return RR_BUFFER;
+        return CR_BUFFER;
 
     auto* core = static_cast<ravenemu_bridge*>(instance);
     for (int button = RAVENEMU_UP; button <= RAVENEMU_SELECT; ++button) {
         if (!ravenemu_set_button(core, button, (pressed >> button) & 1u))
-            return RR_CORE_FAILED;
+            return CR_CORE_FAILED;
     }
     if (!ravenemu_run_frame(core, frame->pixels, frame->pixel_capacity))
-        return RR_CORE_FAILED;
+        return CR_CORE_FAILED;
     const auto count = ravenemu_read_audio(core, frame->samples, sample_limit);
     if (count > sample_limit || count % 2 != 0)
-        return RR_CORE_FAILED;
+        return CR_CORE_FAILED;
     frame->sample_count = static_cast<uint32_t>(count);
-    return RR_OK;
+    return CR_OK;
 }
 
 uint32_t observe(const void* instance, uint32_t address, uint8_t* output, uint32_t size) noexcept {
@@ -69,14 +69,14 @@ uint32_t observe(const void* instance, uint32_t address, uint8_t* output, uint32
 }
 } // namespace
 
-extern "C" const rr_core* raven_gbc(void) {
+extern "C" const cr_core* ravencore_gbc(void) {
     if (ravenemu_api_version() != RAVENEMU_API_VERSION)
         return nullptr;
     const auto* version = ravenemu_version();
     if (!version || std::strcmp(version, "0.19.0") != 0)
         return nullptr;
-    static constexpr rr_core adapter{
-        RR_ABI_VERSION, sizeof(rr_core), "ravencore-gbc", "gbc", RR_CAP_OBSERVATION,
+    static constexpr cr_core adapter{
+        CR_ABI_VERSION, sizeof(cr_core), "ravencore-gbc", "gbc", CR_CAP_OBSERVATION,
         buttons,        create,          destroy,         load,  step,
         observe,
     };

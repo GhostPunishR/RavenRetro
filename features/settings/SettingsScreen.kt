@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

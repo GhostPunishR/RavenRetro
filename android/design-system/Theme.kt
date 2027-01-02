@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -28,7 +28,7 @@ private val Day = lightColorScheme(
 )
 
 @Composable
-internal fun RavenTheme(dark: Boolean, content: @Composable () -> Unit) {
+internal fun CorvusRetroTheme(dark: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (dark) Night else Day, content = content)
 }
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-#include "registry/hybride.h"
+#include "registry/corvuscore.h"
 #include "session/core_session.h"
 
 #include <algorithm>
@@ -21,17 +21,18 @@ void artwork(Rom& rom) {
             if (color & (1 << bit))
                 rom[0x1000 + tile * 16 + y * 2 + bit] |= 128 >> x;
     };
-    constexpr uint8_t title[5][7] = {{30, 17, 17, 30, 20, 18, 17},
-                                     {14, 17, 17, 31, 17, 17, 17},
-                                     {17, 17, 17, 17, 17, 10, 4},
-                                     {31, 16, 16, 30, 16, 16, 31},
-                                     {17, 25, 25, 21, 19, 19, 17}};
+    constexpr uint8_t title[6][7] = {{14, 17, 16, 16, 16, 17, 14}, // C
+                                     {14, 17, 17, 17, 17, 17, 14}, // O
+                                     {30, 17, 17, 30, 20, 18, 17}, // R
+                                     {17, 17, 17, 17, 17, 10, 4},  // V
+                                     {17, 17, 17, 17, 17, 17, 14}, // U
+                                     {15, 16, 16, 14, 1, 1, 30}};  // S
     for (int y = 0; y < 88; ++y) {
         for (int x = 0; x < 160; ++x) {
             const int dx = x - 80, dy = y - 59;
             int color = (x * 89 + y * 43 + x * y) % 367 == 7 ? 2 : 0;
-            if (y >= 10 && y < 31 && x >= 28 && x < 133) {
-                const int col = (x - 28) / 3;
+            if (y >= 10 && y < 31 && x >= 17 && x < 143) {
+                const int col = (x - 17) / 3;
                 if (col % 7 < 5 && (title[col / 7][(y - 10) / 3] & (16 >> (col % 7))))
                     color = 3;
             }
@@ -141,26 +142,26 @@ Rom fixture() {
 } // namespace
 
 int main(int argc, char** argv) {
-    using namespace raven;
+    using namespace corvusretro;
     Registry registry;
-    assert(registry.add(hybride()) == RR_OK);
-    const auto* core = registry.find("ravenhybride-cgb");
+    assert(registry.add(corvuscore_cgb()) == CR_OK);
+    const auto* core = registry.find("corvuscore-cgb");
     CoreSession session;
-    assert(session.begin(core, RR_CAP_OBSERVATION) == RR_UNSUPPORTED);
-    assert(session.begin(core) == RR_OK);
+    assert(session.begin(core, CR_CAP_OBSERVATION) == CR_UNSUPPORTED);
+    assert(session.begin(core) == CR_OK);
     const auto data = fixture();
-    assert(session.load(std::span(data).first(42), "short") == RR_LOAD_FAILED);
-    assert(session.close() == RR_OK);
-    assert(session.begin(core) == RR_OK);
-    assert(session.load(data, "controle") == RR_OK);
+    assert(session.load(std::span(data).first(42), "short") == CR_LOAD_FAILED);
+    assert(session.close() == CR_OK);
+    assert(session.begin(core) == CR_OK);
+    assert(session.load(data, "controle") == CR_OK);
     const auto format = session.format();
     assert(format.width == 160 && format.height == 144 && format.audio_hz == 48000);
     std::vector<uint32_t> pixels(160 * 144);
     std::vector<int16_t> audio(format.max_samples);
-    assert(session.start() == RR_OK);
+    assert(session.start() == CR_OK);
     uint32_t count = 0;
     auto step = [&](uint32_t buttons) {
-        assert(session.step(buttons, pixels, audio, count) == RR_OK);
+        assert(session.step(buttons, pixels, audio, count) == CR_OK);
         assert(count > 0 && count % 2 == 0);
     };
     step(0);
@@ -178,11 +179,11 @@ int main(int argc, char** argv) {
         step(0);
         assert(std::equal(pixels.begin() + 120 * 160, pixels.end(), idle.begin() + 120 * 160));
     }
-    assert(session.pause() == RR_OK);
-    assert(session.step(0, pixels, audio, count) == RR_BAD_STATE);
-    assert(session.start() == RR_OK);
+    assert(session.pause() == CR_OK);
+    assert(session.step(0, pixels, audio, count) == CR_BAD_STATE);
+    assert(session.start() == CR_OK);
     step(0);
-    assert(session.close() == RR_OK);
+    assert(session.close() == CR_OK);
     if (argc == 2) {
         std::ofstream file(argv[1], std::ios::binary);
         file.write(reinterpret_cast<const char*>(data.data()), data.size());

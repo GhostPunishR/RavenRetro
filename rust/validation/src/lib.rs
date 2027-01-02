@@ -24,7 +24,7 @@ const BAD_RESPONSE: i32 = -4;
 // SAFETY: symbole privé unique, signature C définie dans native/jni/abi_probe.h.
 // La requête est copiée et le rappel synchrone ne survit pas à cet appel.
 #[unsafe(no_mangle)]
-pub extern "C" fn raven_validate_probe(
+pub extern "C" fn corvusretro_validate_probe(
     probe: Probe,
     reply: Option<extern "C" fn(u64) -> u64>,
 ) -> i32 {
@@ -61,11 +61,11 @@ mod tests {
     fn validates_header_before_callback() {
         for size in [0, 15, 17, u32::MAX] {
             let probe = Probe { size, ..VALID };
-            assert_eq!(raven_validate_probe(probe, None), BAD_SIZE);
+            assert_eq!(corvusretro_validate_probe(probe, None), BAD_SIZE);
         }
         for version in [0, 2, u32::MAX] {
             let probe = Probe { version, ..VALID };
-            assert_eq!(raven_validate_probe(probe, None), BAD_VERSION);
+            assert_eq!(corvusretro_validate_probe(probe, None), BAD_VERSION);
         }
     }
 
@@ -75,8 +75,8 @@ mod tests {
             value
         }
 
-        assert_eq!(raven_validate_probe(VALID, None), MISSING_CALLBACK);
-        assert_eq!(raven_validate_probe(VALID, Some(echo)), BAD_RESPONSE);
-        assert_eq!(raven_validate_probe(VALID, Some(invert)), 0);
+        assert_eq!(corvusretro_validate_probe(VALID, None), MISSING_CALLBACK);
+        assert_eq!(corvusretro_validate_probe(VALID, Some(echo)), BAD_RESPONSE);
+        assert_eq!(corvusretro_validate_probe(VALID, Some(invert)), 0);
     }
 }

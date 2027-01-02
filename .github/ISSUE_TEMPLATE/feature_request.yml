@@ -4,7 +4,7 @@ title: "[Feature] "
 body:
   - type: "markdown"
     attributes:
-      value: "Consultez la [ROADMAP](https://github.com/GhostPunishR/RavenRetro/blob/main/ROADMAP.md). RavenRetro ne fournit aucun jeu ni bibliothèque intégrée."
+      value: "Consultez la [ROADMAP](https://github.com/CorvusSoftware/CorvusRetro/blob/main/ROADMAP.md). CorvusRetro ne fournit aucun jeu ni bibliothèque intégrée."
   - type: "textarea"
     id: "problem"
     attributes:

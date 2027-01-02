@@ -1,4 +1,4 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,7 +19,7 @@ import androidx.navigation3.ui.NavDisplay
 internal enum class Page { HOME, SESSION, SETTINGS, GAME }
 
 @Composable
-internal fun RavenNavigation(
+internal fun CorvusRetroNavigation(
     session: SessionViewModel,
     game: GameViewModel,
     appearance: Appearance,

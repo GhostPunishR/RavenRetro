@@ -1,6 +1,8 @@
 # Compilation et sondes Android
 
-La phase 0 est validée pour la configuration ARM64 décrite ci-dessous. Cette application de diagnostic ne lance aucun cœur. Le nom de package est `io.github.ghostpunishr.ravenretro`. Le module `:app` assemble le pont Kotlin, la bibliothèque JNI `raven` et la crate privée `raven-validation`. La cible unique est `arm64-v8a`. Le minimum API 27 permet d'utiliser AAudio directement avec les correctifs d'Android 8.1. Il reste à tester sur matériel. Compilation et cible API 36.
+La phase 0 a été validée historiquement sous l'ancien nom, sur la configuration ARM64 décrite ci-dessous. Le nouveau nom de package est `io.github.corvussoftware.corvusretro`. Le module `:app` assemble le pont Kotlin, la bibliothèque JNI `corvusretro` et la crate privée `corvusretro-validation`. La cible unique est `arm64-v8a`. Le minimum API 27 permet d'utiliser AAudio directement avec les correctifs d'Android 8.1. Il reste à tester sur matériel. Compilation et cible API 36.
+
+L'identifiant Android a changé lors du renommage CorvusRetro : un APK portant le nouveau package s'installe séparément de l'ancien et ne récupère pas automatiquement ses réglages ou données. Les preuves et empreintes d'APK historiques restent associées aux commits d'origine, pas à un build renommé.
 
 ## Matrice Linux x86-64
 
@@ -25,11 +27,11 @@ sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;35.0.0' 'ndk;28.
 python3 tools/check-tree.py
 tools/check-host.sh
 python3 -m pip install cmake==4.2.3 ninja==1.13.0
-tools/prepare-hybride.sh
+tools/prepare-corvuscore.sh
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
 ```
 
-Depuis la phase 3, CMake 4.2.3 construit le [SDK CGB externe](cgb.md) dans build/hybride. Gradle conserve CMake 3.22.1 pour l'application. Après nettoyage de build/hybride, relancer la préparation. Pour compiler uniquement la scène de contrôle sans RavenHybride ni Oboe, omettre la préparation et utiliser `./gradlew -PwithHybride=false :app:assembleDebug`.
+Depuis la phase 3, CMake 4.2.3 construit le [SDK CGB externe](cgb.md) dans build/corvuscore. Gradle conserve CMake 3.22.1 pour l'application. Après nettoyage de build/corvuscore, relancer la préparation. Pour compiler uniquement la scène de contrôle sans CorvusCore ni Oboe, omettre la préparation et utiliser `./gradlew -PwithCorvusCore=false :app:assembleDebug`.
 
 Le contrôle des sources signale des motifs courants de secrets sans afficher les valeurs. Il ne garantit pas leur absence. CMake génère et valide le shader de test pour Vulkan 1.0 pendant la compilation native. Aucun rendu n'est demandé. Le mode expérimental `-std=c++2c` et la valeur de `__cplusplus` sont contrôlés, sans garantie de prise en charge complète de C++26. Le test hôte C++20 couvre uniquement l'ABI, y compris les refus de taille, version, rappel et réponse.
 
@@ -45,7 +47,7 @@ Les dépendances AndroidX sont désormais déclarées directement dans le catalo
 
 ### Depuis le téléphone
 
-Ouvrir RavenRetro sur un appareil ARM64 physique puis choisir **Diagnostic**. La version 0.0.0-dev.2 affiche directement les sondes. Attendre la fin des vérifications et toucher **Copier le rapport**. Le rapport contient la version de RavenRetro, le fabricant, le modèle, la version Android, le niveau API, l'ABI principale et les résultats affichés. L'application copie le texte uniquement sur demande, sans envoi réseau ni collecte de numéro de série. Conserver les erreurs éventuelles. La sortie audio est silencieuse.
+Ouvrir CorvusRetro sur un appareil ARM64 physique puis choisir **Diagnostic**. La version 0.0.0-dev.2 affiche directement les sondes. Attendre la fin des vérifications et toucher **Copier le rapport**. Le rapport contient la version de CorvusRetro, le fabricant, le modèle, la version Android, le niveau API, l'ABI principale et les résultats affichés. L'application copie le texte uniquement sur demande, sans envoi réseau ni collecte de numéro de série. Conserver les erreurs éventuelles. La sortie audio est silencieuse.
 
 ### Avec ADB sous Linux
 
@@ -56,7 +58,7 @@ adb devices
 tools/check-device.sh
 ```
 
-Depuis la racine du dépôt sous Linux, on peut aussi fournir le chemin de l'APK en argument. Le script affiche son SHA-256, puis filtre les messages RavenProbe par heure de démarrage et identifiant du processus. Il renvoie zéro uniquement pour trois réponses OK. En cas d'échec, vérifier l'écran et les codes affichés. Le contrôle de la propriété ro.kernel.qemu écarte les émulateurs qui se déclarent comme tels. Il faut confirmer séparément que la cible est un appareil physique.
+Depuis la racine du dépôt sous Linux, on peut aussi fournir le chemin de l'APK en argument. Le script affiche son SHA-256, puis filtre les messages CorvusRetroProbe par heure de démarrage et identifiant du processus. Il renvoie zéro uniquement pour trois réponses OK. En cas d'échec, vérifier l'écran et les codes affichés. Le contrôle de la propriété ro.kernel.qemu écarte les émulateurs qui se déclarent comme tels. Il faut confirmer séparément que la cible est un appareil physique.
 
 Vérifier sur l'écran les trois résultats de cette exécution. Consigner le modèle, la version Android, la révision Git et les codes sans identifiant personnel. Zéro donne OK. Une erreur JNI indique un chargement impossible ou une réponse invalide. Les codes privés de l'ABI vont de -1 à -4 (voir native/jni/abi_probe.h). Vulkan renvoie un VkResult après tentative de création d'une instance et d'un appareil avec file graphique. AAudio renvoie un aaudio_result_t après essai de sortie PCM silencieuse avec progression du compteur de trames. Le délai de progression est d'une seconde. Ce test ne mesure ni latence ni qualité audio.
 
@@ -70,7 +72,7 @@ Vérifier sur l'écran les trois résultats de cette exécution. Consigner le mo
 
 ## GitHub Actions
 
-Le [workflow Android ARM64 du commit 4341ffe](https://github.com/GhostPunishR/RavenRetro/actions/runs/52494721610) a réussi sur Ubuntu 24.04. Il a vérifié les sources, le wrapper, les tests hôtes, le format C++, l'assemblage debug, les tests Kotlin et Android Lint. Le dépôt utilise le format Git SHA-256. Conserver une version de checkout compatible avec les identifiants de commit à 64 chiffres hexadécimaux.
+Le [workflow Android ARM64 du commit 4341ffe](https://github.com/CorvusSoftware/CorvusRetro/actions/runs/52494721610) a réussi sur Ubuntu 24.04. Il a vérifié les sources, le wrapper, les tests hôtes, le format C++, l'assemblage debug, les tests Kotlin et Android Lint. Le dépôt utilise le format Git SHA-256. Conserver une version de checkout compatible avec les identifiants de commit à 64 chiffres hexadécimaux.
 
 ## Vérification locale de 0.0.0-dev.2
 
@@ -82,7 +84,7 @@ SHA-256 de cet APK local uniquement : `6a4b05c21a6f796eba999ed109707d879a1000a11
 
 ## Essai ARM64 sur téléphone
 
-**PASS pour la phase 0.** Rapport transmis par le propriétaire après installation de la version de développement issue du [commit ab6ed00](https://github.com/GhostPunishR/RavenRetro/commit/ab6ed00c60faeed2c9205ecbb3aded3bd2f651e35aff74767628b2ae5e73e15d). La [CI correspondante](https://github.com/GhostPunishR/RavenRetro/actions/runs/52496585936) a réussi.
+**PASS pour la phase 0.** Rapport transmis par le propriétaire après installation de la version de développement issue du [commit ab6ed00](https://github.com/CorvusSoftware/CorvusRetro/commit/ab6ed00c60faeed2c9205ecbb3aded3bd2f651e35aff74767628b2ae5e73e15d). La [CI correspondante](https://github.com/CorvusSoftware/CorvusRetro/actions/runs/52496585936) a réussi.
 
 ```text
 RavenRetro 0.0.0-dev.2

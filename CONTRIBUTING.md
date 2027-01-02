@@ -1,12 +1,12 @@
-# Contribuer à RavenRetro
+# Contribuer à CorvusRetro
 
-Merci de contribuer à RavenRetro, un frontend universel d'émulation rétro multicœur dont la première plateforme est Android. Les contributions de développeurs de cœurs externes sont les bienvenues, indépendamment de RavenHybride.
+Merci de contribuer à CorvusRetro, un frontend universel d'émulation rétro multicœur dont la première plateforme est Android. Les contributions de développeurs de cœurs externes sont les bienvenues, indépendamment de CorvusCore.
 
 ## Avant de commencer
 
 - Lire [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md) et le [code de conduite](CODE_OF_CONDUCT.md).
 - Identifier la phase active, les modules concernés et les contraintes existantes. Ne pas anticiper une phase dont les prérequis ne sont pas validés.
-- Rechercher une issue existante pour éviter les doublons. Utiliser les [formulaires GitHub](https://github.com/GhostPunishR/RavenRetro/issues/new/choose) pour un bug, une évolution ou une intégration de cœur.
+- Rechercher une issue existante pour éviter les doublons. Utiliser les [formulaires GitHub](https://github.com/CorvusSoftware/CorvusRetro/issues/new/choose) pour un bug, une évolution ou une intégration de cœur.
 - Pour un changement important d'architecture, d'ABI, de format persistant, de dépendance ou de licence, discuter d'abord de la proposition avec le mainteneur. Les vulnérabilités doivent être signalées selon [SECURITY.md](SECURITY.md), jamais dans une issue publique détaillée.
 
 ## Environnement de développement
@@ -14,8 +14,8 @@ Merci de contribuer à RavenRetro, un frontend universel d'émulation rétro mul
 Cloner le dépôt depuis un fork ou utiliser un checkout autorisé :
 
 ```bash
-git clone https://github.com/GhostPunishR/RavenRetro.git
-cd RavenRetro
+git clone https://github.com/CorvusSoftware/CorvusRetro.git
+cd CorvusRetro
 ```
 
 La documentation de la toolchain et les commandes de compilation se trouvent dans [docs/](docs/) lorsqu'elles sont établies et vérifiées. Respecter les versions verrouillées de Gradle, Kotlin, NDK, CMake/Ninja, Rust/Cargo et les autres outils nécessaires. Le squelette du dépôt seul n'est pas une application compilable.
@@ -42,7 +42,7 @@ La documentation de la toolchain et les commandes de compilation se trouvent dan
 
 ## Intégrer un cœur externe
 
-RavenRetro est indépendant de RavenHybride. Une intégration externe exige un cœur autorisé, ses sources ou artefacts versionnés, la documentation de son ABI C, ses capacités réelles et une licence compatible.
+CorvusRetro est indépendant de CorvusCore. Une intégration externe exige un cœur autorisé, ses sources ou artefacts versionnés, la documentation de son ABI C, ses capacités réelles et une licence compatible.
 
 Le [SDK en préversion](sdk/README.md) décrit le contrat C v1 et l'enregistrement d'un fournisseur. Exécuter `tools/check-sdk.sh` pour tester le cœur indépendant. Le [guide d'intégration](docs/integration.md) présente aussi le test facultatif avec RavenCore.
 
@@ -68,7 +68,7 @@ Utiliser les sources officielles de RetroAchievements et leur bibliothèque rche
 
 ## Licences et provenance
 
-Les contributions originales à RavenRetro sont destinées à être distribuées sous [AGPL-3.0-only](LICENSE). En proposant une contribution, vérifier que les droits nécessaires à cette distribution sont détenus ou établis.
+Les contributions originales à CorvusRetro sont destinées à être distribuées sous [AGPL-3.0-only](LICENSE). En proposant une contribution, vérifier que les droits nécessaires à cette distribution sont détenus ou établis.
 
 Ne pas inclure de code tiers, ROM, BIOS, firmware propriétaire, clé, image, son ou donnée sans les droits nécessaires. Documenter les sources autorisées et conserver les licences et mentions d'attribution applicables. Les tests utilisent des données synthétiques originales ; aucune ROM commerciale ne doit être jointe à une issue ou à une pull request.
 

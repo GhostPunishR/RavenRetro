@@ -1,6 +1,8 @@
 # Session de contrôle Android
 
-**Phase 1 validée sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le fonctionnement des reflets, de la pause et de la reprise, de la rotation, du passage en arrière-plan, du retour à l'application, de la fermeture et du relancement de la session ainsi que du changement et de la conservation du thème. Cet essai manuel concerne la version 0.1.0-dev.1 du [commit 7c7ab89](https://github.com/GhostPunishR/RavenRetro/commit/7c7ab89d5ac5a6efd0f3e652598a029edfda64b5f97c9d73f40ffc05e415c8e9). La [CI du même commit](https://github.com/GhostPunishR/RavenRetro/actions/runs/52499431276) a réussi.
+Les essais physiques et empreintes historiques ci-dessous ont été obtenus avant le renommage du projet. Ils ne constituent pas une validation physique du nouveau package Android.
+
+**Phase 1 validée sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le fonctionnement des reflets, de la pause et de la reprise, de la rotation, du passage en arrière-plan, du retour à l'application, de la fermeture et du relancement de la session ainsi que du changement et de la conservation du thème. Cet essai manuel concerne la version 0.1.0-dev.1 du [commit 7c7ab89](https://github.com/CorvusSoftware/CorvusRetro/commit/7c7ab89d5ac5a6efd0f3e652598a029edfda64b5f97c9d73f40ffc05e415c8e9). La [CI du même commit](https://github.com/CorvusSoftware/CorvusRetro/actions/runs/52499431276) a réussi.
 
 La scène de phase 1 ne nécessitait aucun cœur ni jeu. Aucun crash n'a été signalé. La vérification avec TalkBack, les autres tailles d'écran, le profilage mémoire Android et l'exécution des tests instrumentés restent à documenter.
 
@@ -8,13 +10,13 @@ La scène de phase 1 ne nécessitait aucun cœur ni jeu. Aucun crash n'a été s
 
 La variante Debug lie le cœur C11 du [SDK](../sdk/README.md) et le sélectionne dans le registre. Le même hôte C++ est utilisé par le pont JNI de test Linux. La variante Release conserve la scène simple sans fournisseur de test. Aucun jeu ni BIOS n'est nécessaire. RavenCore reste réservé au [test séparé](integration.md).
 
-Chaque passage en exécution demande une seule trame au cœur. L'hôte contrôle le premier pixel, le nombre de valeurs audio et la signature en mémoire. Le numéro de trame lu par observation pilote les reflets et le compteur Compose. Le paysage est dessiné par RavenRetro, les quatre pixels du cœur servent au contrôle interne. Le silence produit est écarté. Le compteur ne mesure pas les images par seconde.
+Chaque passage en exécution demande une seule trame au cœur. L'hôte contrôle le premier pixel, le nombre de valeurs audio et la signature en mémoire. Le numéro de trame lu par observation pilote les reflets et le compteur Compose. Le paysage est dessiné par CorvusRetro, les quatre pixels du cœur servent au contrôle interne. Le silence produit est écarté. Le compteur ne mesure pas les images par seconde.
 
 La disparition de la cible suspend la session dès que la coroutine constate son absence. Un changement de taille sans suspension réaffiche la trame courante. Une notification de destruction appartenant à une vue remplacée est ignorée. La pause manuelle reste prioritaire.
 
 ## Essai sur téléphone
 
-1. Installer l'APK de développement ARM64 et ouvrir RavenRetro. Depuis **Paramètres**, choisir un thème, revenir à l'accueil et vérifier sa conservation après redémarrage. Le thème s'applique à l'interface Compose. Le diagnostic historique conserve son apparence sombre.
+1. Installer l'APK de développement ARM64 et ouvrir CorvusRetro. Depuis **Paramètres**, choisir un thème, revenir à l'accueil et vérifier sa conservation après redémarrage. Le thème s'applique à l'interface Compose. Le diagnostic historique conserve son apparence sombre.
 2. Choisir **Lancer la session**. Vérifier que le paysage apparaît et que l'état indique **Session active**. Le compteur doit afficher **Cœur de test · Trame 1**. La scène est fixe et silencieuse.
 3. Choisir **Pause**, tourner le téléphone et passer à une autre application. Au retour, vérifier la présence du paysage et de l'état **En pause**. Vérifier que le compteur reste à 1. Choisir **Reprendre** et vérifier le passage à 2 ainsi que le changement des reflets du lac.
 4. Repasser en arrière-plan pendant que la session est active. Vérifier que la reprise est automatique au retour et que le compteur progresse. Répéter en changeant d'orientation et de taille de fenêtre.
@@ -62,6 +64,6 @@ Un essai local complémentaire sous Linux a exercé 10 000 cycles du registre C+
 
 Sur Linux, les huit tests JVM passent avec -Xcheck:jni. Ils comprennent 300 reprises de la même session, la perte de cible simulée, la destruction tardive de l'ancienne vue et la fermeture sur annulation. La commande `tools/check-sdk.sh` exerce aussi 10 000 cycles du registre de développement avec ASan, LSan et UBSan.
 
-Les deux APK de développement ARM64 sont compilés et leurs signatures vérifiées. La bibliothèque native de Release a été construite avec `./gradlew :app:externalNativeBuildRelease`. Le symbole rr_example est présent uniquement dans la bibliothèque Debug avant suppression des symboles. Les tests instrumentés ont été compilés. Leur exécution via ADB reste à vérifier.
+Les deux APK de développement ARM64 sont compilés et leurs signatures vérifiées. La bibliothèque native de Release a été construite avec `./gradlew :app:externalNativeBuildRelease`. Le symbole cr_example est présent uniquement dans la bibliothèque Debug avant suppression des symboles. Les tests instrumentés ont été compilés. Leur exécution via ADB reste à vérifier.
 
-**Essai manuel réussi sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le bon fonctionnement du scénario proposé sur la version 0.2.0-dev.1 du [commit 59804d2](https://github.com/GhostPunishR/RavenRetro/commit/59804d244810d68bbe0dc3bcf45636f8ceb78861dfc178328198cbffa3f33dea). Le scénario couvre le démarrage à la trame 1, le maintien de la pause pendant la rotation, la reprise à la trame 2, le passage en arrière-plan, le retour à l’application, la fermeture et la relance. La [CI ARM64](https://github.com/GhostPunishR/RavenRetro/actions/runs/52535995640) a réussi. Le contrôle sur téléphone porte sur le cœur synthétique.
+**Essai manuel réussi sur Xiaomi 2312DRAABG, Android 15 (API 35), ARM64.** Le propriétaire a confirmé le bon fonctionnement du scénario proposé sur la version 0.2.0-dev.1 du [commit 59804d2](https://github.com/CorvusSoftware/CorvusRetro/commit/59804d244810d68bbe0dc3bcf45636f8ceb78861dfc178328198cbffa3f33dea). Le scénario couvre le démarrage à la trame 1, le maintien de la pause pendant la rotation, la reprise à la trame 2, le passage en arrière-plan, le retour à l’application, la fermeture et la relance. La [CI ARM64](https://github.com/CorvusSoftware/CorvusRetro/actions/runs/52535995640) a réussi. Le contrôle sur téléphone porte sur le cœur synthétique.

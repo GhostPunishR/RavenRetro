@@ -6,7 +6,7 @@
 #include <atomic>
 #include <oboe/Oboe.h>
 
-namespace raven {
+namespace corvusretro {
 // Une file par flux, détenue aussi par Oboe. Aucun rappel ne référence la session.
 // Un producteur et un consommateur publient chacun leur propre curseur.
 struct AudioQueue final : oboe::AudioStreamDataCallback, oboe::AudioStreamErrorCallback {
@@ -113,4 +113,4 @@ bool Audio::write(const int16_t* stereo, uint32_t count) {
         queue_->push(stereo, count);
     return true;
 }
-} // namespace raven
+} // namespace corvusretro

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 apk=${1:-app/build/outputs/apk/debug/app-debug.apk}
-package=io.github.ghostpunishr.ravenretro
+package=io.github.corvussoftware.corvusretro
 fail() { echo "$1" >&2; exit 1; }
 
 [[ -f "$apk" ]] || fail "APK de développement introuvable."
@@ -20,10 +20,10 @@ adb install -r "$apk"
 # Filtrer par heure de l'appareil et par nouveau processus sans vider les journaux.
 since=$(adb shell date +%s).000
 adb shell am start -W -S -n "$package/.ProbeActivity"
-pid=$(adb shell pidof -s "$package") || fail "Processus RavenRetro absent."
-[[ "$pid" =~ ^[0-9]+$ ]] || fail "PID RavenRetro invalide."
+pid=$(adb shell pidof -s "$package") || fail "Processus CorvusRetro absent."
+[[ "$pid" =~ ^[0-9]+$ ]] || fail "PID CorvusRetro invalide."
 for attempt in {1..20}; do
-    result=$(adb logcat -b main -d -T "$since" --pid="$pid" -v raw RavenProbe:I '*:S' |
+    result=$(adb logcat -b main -d -T "$since" --pid="$pid" -v raw CorvusRetroProbe:I '*:S' |
         sed '/^---------/d')
     if [[ -n "$result" ]]; then
         printf '%s\n' "$result"
@@ -33,4 +33,4 @@ for attempt in {1..20}; do
     fi
     sleep 0.5
 done
-fail "Aucun résultat RavenProbe pour ce lancement."
+fail "Aucun résultat CorvusRetroProbe pour ce lancement."

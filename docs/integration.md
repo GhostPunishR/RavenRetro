@@ -1,17 +1,19 @@
 # Contrats d'intégration des cœurs
 
-## RavenHybride CGB, ABI C v1
+## CorvusCore CGB, ABI C v1
 
-L'examen initial de [ee2d864](https://github.com/GhostPunishR/RavenHybride/tree/ee2d86460b5a5d8fe1f30754e6646331d4ac2e1f) précédait l'[ajout du SDK C](https://github.com/GhostPunishR/RavenHybride/commit/f34fdfc8b63a307c3454a73aa4f9fe2fb63bbb2f). À la révision b5a52b1, RavenHybride expose une ABI C v1 via la cible statique `raven_cgb_sdk`. Utiliser directement [l'en-tête public](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/sdk/include/ravenhybride/cgb.h) et suivre [les règles du SDK](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/docs/cgb-sdk.md).
+CorvusCore est le même dépôt que l'ancien RavenHybride. Le frontend conserve la révision épinglée 634de201b303c0905781c71b588eb2c714ccf304 ; les symboles `raven_cgb_*`, constantes `RAVEN_CGB_*`, en-têtes `ravenhybride/` et cibles d'archives restent ceux de cette révision. Leur renommage chez le fournisseur n'autorise pas une mise à niveau implicite de l'ABI ou du cœur.
+
+L'examen initial de [ee2d864](https://github.com/CorvusSoftware/CorvusCore/tree/ee2d86460b5a5d8fe1f30754e6646331d4ac2e1f) précédait l'[ajout du SDK C](https://github.com/CorvusSoftware/CorvusCore/commit/f34fdfc8b63a307c3454a73aa4f9fe2fb63bbb2f). À la révision b5a52b1, CorvusCore expose une ABI C v1 via la cible statique `raven_cgb_sdk`. Utiliser directement [l'en-tête public](https://github.com/CorvusSoftware/CorvusCore/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/sdk/include/ravenhybride/cgb.h) et suivre [les règles du SDK](https://github.com/CorvusSoftware/CorvusCore/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/docs/cgb-sdk.md).
 
 L'[intégration de phase 3](cgb.md) applique les règles suivantes.
 
-- Contrôler `raven_cgb_abi_version()`. RavenHybride copie la ROM lors de la création du handle. RavenRetro sépare création et chargement. Différer la création du handle CGB jusqu'au chargement et le détruire une seule fois.
+- Contrôler `raven_cgb_abi_version()`. CorvusCore copie la ROM lors de la création du handle. CorvusRetro sépare création et chargement. Différer la création du handle CGB jusqu'au chargement et le détruire une seule fois.
 - Transmettre les huit boutons groupés. Respecter le budget de `raven_cgb_run_frame` et distinguer VBlank, limite atteinte, STOP et défaut. Seule une trame achevée doit incrémenter le compteur de l'hôte.
-- Convertir les 160 × 144 pixels RGB555 en ARGB8888. Le PCM16 stéréo à 48 kHz est compté en paires côté RavenHybride et en valeurs individuelles côté RavenRetro.
-- Les blocs d'état, de RAM batterie et de RTC sont opaques. L'interface examinée ne permet pas de déclarer la capacité facultative de lecture mémoire du SDK RavenRetro.
+- Convertir les 160 × 144 pixels RGB555 en ARGB8888. Le PCM16 stéréo à 48 kHz est compté en paires côté CorvusCore et en valeurs individuelles côté CorvusRetro.
+- Les blocs d'état, de RAM batterie et de RTC sont opaques. L'interface examinée ne permet pas de déclarer la capacité facultative de lecture mémoire du SDK CorvusRetro.
 
-La [CI de RavenHybride](https://github.com/GhostPunishR/RavenHybride/actions/runs/53197042537) a réussi sous Linux avec le [test C17](https://github.com/GhostPunishR/RavenHybride/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/tests/sdk/cgb_sdk_test.c) et en compilation Android ARM64 avec `BUILD_TESTING=OFF`. Le projet demande CMake 4.2 au minimum. RavenRetro utilise CMake 3.22.1. La révision Android retenue est 634de20. Les sources de RavenHybride restent dans leur propre dépôt.
+La [CI de CorvusCore](https://github.com/CorvusSoftware/CorvusCore/actions/runs/53197042537) a réussi sous Linux avec le [test C17](https://github.com/CorvusSoftware/CorvusCore/blob/b5a52b1c1c218d19efe143e922538d1033f73daa/tests/sdk/cgb_sdk_test.c) et en compilation Android ARM64 avec `BUILD_TESTING=OFF`. Le projet demande CMake 4.2 au minimum. CorvusRetro utilise CMake 3.22.1. La révision Android retenue est 634de20. Les sources de CorvusCore restent dans leur propre dépôt.
 
 ## SDK autonome et conformité
 
@@ -23,7 +25,7 @@ Le registre accepte uniquement des tables liées à la compilation. Pour chaque 
 
 La cible statique `RavenCore::ravenemu_c_api` de RavenCore 0.19.0 expose [bridge.h](https://github.com/GhostPunishR/RavenCore/blob/48cfb55eedbce6b526abcabc5c5d5d7e13e96ca2/sdk/include/ravenemu/bridge.h). Son API 0 fournit des fonctions séparées pour chaque bouton, le pas vidéo et la récupération audio. L'[adaptateur de test](../tests/integration/ravencore_gbc.cpp) vérifie la version de l'API puis de la bibliothèque avant enregistrement. Il regroupe ces appels par trame et conserve l'ordre des huit bits de RAVENEMU_UP à RAVENEMU_SELECT. La lecture facultative utilise la carte virtuelle GBC de RavenCore sous 0x34000. Les zones indisponibles peuvent donner une lecture courte, rejetée par l'hôte.
 
-Depuis la racine de RavenRetro, avec les prérequis du SDK, puis pour la compilation croisée avec ANDROID_HOME et le NDK 28.2.13676358 configurés, exécuter les commandes suivantes.
+Depuis la racine de CorvusRetro, avec les prérequis du SDK, puis pour la compilation croisée avec ANDROID_HOME et le NDK 28.2.13676358 configurés, exécuter les commandes suivantes.
 
 ```sh
 git clone https://github.com/GhostPunishR/RavenCore.git ../RavenCore

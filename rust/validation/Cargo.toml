@@ -1,5 +1,5 @@
 [package]
-name = "raven-validation"
+name = "corvusretro-validation"
 edition = "2024"
 license = "AGPL-3.0-only"
 publish = false

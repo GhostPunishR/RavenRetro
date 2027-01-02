@@ -1,9 +1,9 @@
-package io.github.ghostpunishr.ravenretro
+package io.github.corvussoftware.corvusretro
 
 import android.view.Surface
 
 internal object GameHost {
-    init { System.loadLibrary("raven") }
+    init { System.loadLibrary("corvusretro") }
 
     @Synchronized external fun open(rom: ByteArray): Long
     @Synchronized external fun bind(id: Long, surface: Surface?, running: Boolean): Int

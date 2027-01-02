@@ -6,7 +6,7 @@
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_android.h>
 
-namespace raven {
+namespace corvusretro {
 namespace {
 constexpr auto source_format = VK_FORMAT_R8G8B8A8_UNORM;
 constexpr VkImageSubresourceLayers layer{VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
@@ -428,4 +428,4 @@ bool Video::open(ANativeWindow* window, uint32_t width, uint32_t height) noexcep
 bool Video::present(const uint32_t* argb) noexcept {
     return renderer_ && argb && renderer_->show(argb);
 }
-} // namespace raven
+} // namespace corvusretro

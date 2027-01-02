@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">RavenRetro</string>
+    <string name="app_name" translatable="false">CorvusRetro</string>
     <string name="probe_title">Diagnostic ARM64</string>
     <string name="device_info">%1$s %2$s\nAndroid %3$s (API %4$d) · %5$s</string>
     <string name="checking">Vérifications en cours…</string>
